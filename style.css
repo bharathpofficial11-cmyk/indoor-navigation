@@ -1,0 +1,2597 @@
+/* =========================================================
+   INDOORNAV - HOME PAGE
+   Complete Responsive CSS
+========================================================= */
+
+
+/* =========================================================
+   1. GLOBAL RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #087b88;
+    --primary-dark: #075f69;
+    --primary-light: #e5f6f7;
+
+    --text: #102a43;
+    --text-light: #52657a;
+
+    --border: #e5e9ee;
+
+    --background: #f7f9fa;
+    --white: #ffffff;
+
+    --green: #0b9b8c;
+    --purple: #6551d7;
+    --yellow: #f4a000;
+    --blue: #2877df;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+
+    background: var(--background);
+
+    color: var(--text);
+
+    line-height: 1.6;
+
+    min-height: 100vh;
+
+    overflow-x: hidden;
+}
+
+
+/* =========================================================
+   2. NAVBAR
+========================================================= */
+
+.navbar {
+    height: 70px;
+
+    background: rgba(255, 255, 255, 0.98);
+
+    border-bottom: 1px solid #edf0f2;
+
+    display: flex;
+
+    align-items: center;
+
+    padding: 0 30px;
+
+    position: relative;
+
+    z-index: 1000;
+
+    gap: 20px;
+}
+
+
+/* ---------------------------------------------------------
+   BRAND
+--------------------------------------------------------- */
+
+.brand {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    min-width: 310px;
+}
+
+.brand-logo {
+    width: 39px;
+    height: 39px;
+
+    border: 4px solid var(--primary);
+
+    border-radius: 10px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    color: var(--primary);
+
+    transform: rotate(45deg);
+
+    font-size: 16px;
+
+    flex-shrink: 0;
+}
+
+.brand-logo i {
+    transform: rotate(-45deg);
+}
+
+.brand-text h2 {
+    font-size: 19px;
+
+    line-height: 1.05;
+
+    font-weight: 800;
+
+    letter-spacing: -0.4px;
+}
+
+.brand-text span {
+    display: inline-block;
+
+    font-family: "Poppins", "Inter", sans-serif;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.2px;
+
+    text-transform: uppercase;
+
+    color: #087b88;
+
+    /* 3D text depth */
+    text-shadow:
+        0 1px 0 #ffffff,
+        0 2px 0 #c8dfe2,
+        0 3px 0 #a9cdd1,
+        0 4px 7px rgba(8, 123, 136, 0.22);
+
+    transform: perspective(200px) rotateX(8deg);
+
+    transform-origin: left center;
+
+    transition:
+        transform 0.3s ease,
+        text-shadow 0.3s ease;
+}
+
+
+/* ---------------------------------------------------------
+   NAVIGATION LINKS
+--------------------------------------------------------- */
+
+.nav-links {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 20px;
+
+    flex: 1;
+}
+
+.nav-link {
+    text-decoration: none;
+
+    color: #1c3048;
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+    padding: 10px 10px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    border-bottom: 2px solid transparent;
+
+    transition: all 0.25s ease;
+
+    white-space: nowrap;
+}
+
+.nav-link i {
+    font-size: 16px;
+}
+
+.nav-link:hover {
+    color: var(--primary);
+}
+
+.nav-link.active {
+    color: var(--primary);
+
+    border-bottom-color: var(--primary);
+}
+
+
+/* ---------------------------------------------------------
+   NAV ACTIONS
+--------------------------------------------------------- */
+
+.nav-actions {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    min-width: 55px;
+}
+
+
+/* ---------------------------------------------------------
+   THEME BUTTON
+--------------------------------------------------------- */
+
+.theme-btn {
+    width: 42px;
+    height: 42px;
+
+    border: 1px solid #e7ebef;
+
+    background: white;
+
+    border-radius: 50%;
+
+    color: #21374d;
+
+    font-size: 17px;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    transition: all 0.25s ease;
+}
+
+.theme-btn:hover {
+    background: #f1f5f6;
+
+    transform: rotate(15deg);
+}
+
+
+/* =========================================================
+   3. HERO SECTION
+========================================================= */
+
+.hero {
+    height: 430px;
+
+    min-height: 0;
+
+    display: grid;
+
+    grid-template-columns: 43% 57%;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background: white;
+}
+
+
+/* ---------------------------------------------------------
+   HERO LEFT
+--------------------------------------------------------- */
+
+.hero-left {
+    padding: 35px 25px 30px 60px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    position: relative;
+
+    z-index: 3;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ffffff 72%,
+            rgba(255, 255, 255, 0.88) 88%,
+            rgba(255, 255, 255, 0) 100%
+        );
+}
+
+
+/* ---------------------------------------------------------
+   HERO BADGE
+--------------------------------------------------------- */
+
+.hero-badge {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    width: max-content;
+
+    padding: 6px 13px;
+
+    border-radius: 30px;
+
+    background: #e5f5f6;
+
+    color: #086d76;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    margin-bottom: 17px;
+}
+
+.hero-badge span {
+    color: #7ba4a9;
+}
+
+
+/* ---------------------------------------------------------
+   HERO HEADING
+--------------------------------------------------------- */
+
+.hero h1 {
+    font-size: 43px;
+
+    line-height: 1.08;
+
+    letter-spacing: -1.8px;
+
+    font-weight: 800;
+
+    max-width: 560px;
+
+    color: #102b42;
+
+    margin-bottom: 15px;
+}
+
+.hero h1 strong {
+    display: block;
+
+    color: var(--primary);
+
+    font-weight: 800;
+}
+
+
+/* ---------------------------------------------------------
+   HERO DESCRIPTION
+--------------------------------------------------------- */
+
+.hero-description {
+    max-width: 520px;
+
+    color: #40556e;
+
+    font-size: 13px;
+
+    line-height: 1.65;
+
+    margin-bottom: 18px;
+}
+
+/* =========================================================
+   4. HERO BUTTONS - PREMIUM 3D
+========================================================= */
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+
+/* =========================================================
+   COMMON BUTTON STYLE
+========================================================= */
+
+.primary-btn,
+.secondary-btn {
+
+    position: relative;
+
+    height: 48px;
+
+    padding: 0 21px;
+
+    border-radius: 13px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 9px;
+
+    text-decoration: none;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.1px;
+
+    cursor: pointer;
+
+    overflow: hidden;
+
+    transform: translateY(0);
+
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        filter 0.18s ease;
+
+    will-change: transform;
+}
+
+
+/* =========================================================
+   PRIMARY - START NAVIGATION
+========================================================= */
+
+.primary-btn {
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            145deg,
+            #12a0ad 0%,
+            #087b88 45%,
+            #05636e 100%
+        );
+
+    border: 1px solid rgba(255, 255, 255, 0.18);
+
+    /* 3D depth */
+    box-shadow:
+        0 7px 0 #04515b,
+        0 11px 18px rgba(5, 99, 110, 0.25),
+        inset 0 1px 1px rgba(255, 255, 255, 0.35),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.12);
+}
+
+
+/* Top shine */
+
+.primary-btn::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -100%;
+
+    width: 70%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            110deg,
+            transparent,
+            rgba(255,255,255,0.35),
+            transparent
+        );
+
+    transform: skewX(-20deg);
+
+    transition: left 0.55s ease;
+
+    pointer-events: none;
+}
+
+
+/* Bottom glow */
+
+.primary-btn::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 12%;
+
+    right: 12%;
+
+    bottom: -2px;
+
+    height: 7px;
+
+    background: rgba(255,255,255,0.15);
+
+    border-radius: 50%;
+
+    filter: blur(5px);
+
+    pointer-events: none;
+}
+
+
+/* Hover */
+
+.primary-btn:hover {
+
+    transform: translateY(-4px);
+
+    filter: brightness(1.05);
+
+    box-shadow:
+        0 10px 0 #04515b,
+        0 17px 28px rgba(5, 99, 110, 0.32),
+        inset 0 1px 1px rgba(255,255,255,0.4),
+        inset 0 -2px 4px rgba(0,0,0,0.1);
+}
+
+
+/* Shine animation */
+
+.primary-btn:hover::before {
+
+    left: 130%;
+}
+
+
+/* Click / press */
+
+.primary-btn:active {
+
+    transform: translateY(4px);
+
+    box-shadow:
+        0 2px 0 #04515b,
+        0 5px 10px rgba(5, 99, 110, 0.22),
+        inset 0 2px 5px rgba(0,0,0,0.15);
+}
+
+
+/* Arrow animation */
+
+.primary-btn i:last-child {
+
+    transition:
+        transform 0.25s ease;
+}
+
+.primary-btn:hover i:last-child {
+
+    transform: translateX(5px);
+}
+
+
+/* =========================================================
+   SECONDARY - EXPLORE MAPS
+========================================================= */
+/* =========================================================
+   EXPLORE MAPS BUTTON - 3D PREMIUM
+========================================================= */
+
+.secondary-btn {
+    position: relative;
+
+    height: 48px;
+
+    padding: 0 21px;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    border-radius: 13px;
+
+    text-decoration: none;
+
+    color: #17364b;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff 0%,
+        #f5fafb 50%,
+        #e9f2f4 100%
+    );
+
+    border: 1px solid #d6e3e7;
+
+    /* 3D bottom depth */
+    box-shadow:
+        0 6px 0 #cbd9de,
+        0 10px 18px rgba(20, 48, 65, 0.12),
+        inset 0 1px 0 rgba(255,255,255,0.95);
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    overflow: hidden;
+
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        color 0.18s ease,
+        border-color 0.18s ease;
+}
+
+
+/* Moving glass shine */
+
+.secondary-btn::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: -120%;
+
+    width: 65%;
+
+    height: 100%;
+
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(8,123,136,0.18),
+        transparent
+    );
+
+    transform: skewX(-20deg);
+
+    transition: left 0.55s ease;
+}
+
+
+/* Hover */
+
+.secondary-btn:hover {
+
+    color: #087b88;
+
+    transform: translateY(-4px);
+
+    border-color: #9fd0d5;
+
+    box-shadow:
+        0 10px 0 #bfd1d6,
+        0 17px 28px rgba(8,123,136,0.16),
+        inset 0 1px 0 rgba(255,255,255,1);
+}
+
+
+/* Shine animation */
+
+.secondary-btn:hover::before {
+
+    left: 130%;
+}
+
+
+/* Icon animation */
+
+.secondary-btn i {
+
+    transition:
+        transform 0.3s ease;
+}
+
+.secondary-btn:hover i {
+
+    transform:
+        rotate(-8deg)
+        scale(1.15);
+}
+
+
+/* Click / press */
+
+.secondary-btn:active {
+
+    transform: translateY(4px);
+
+    box-shadow:
+        0 2px 0 #bfd1d6,
+        0 5px 10px rgba(20,48,65,0.12);
+}
+
+.secondary-btn:hover::before {
+
+    left: 130%;
+}
+
+
+/* Icon animation */
+
+.secondary-btn i {
+
+    transition:
+        transform 0.3s ease;
+}
+
+.secondary-btn:hover i {
+
+    transform:
+        rotate(-8deg)
+        scale(1.15);
+}
+
+
+/* Click / press */
+
+.secondary-btn:active {
+
+    transform: translateY(4px);
+
+    box-shadow:
+        0 2px 0 #bfd1d6,
+        0 5px 10px rgba(20,48,65,0.12);
+}
+/* Shine */
+
+.secondary-btn::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: -110%;
+
+    width: 65%;
+
+    height: 100%;
+
+    background:
+        linear-gradient(
+            110deg,
+            transparent,
+            rgba(8,123,136,0.12),
+            transparent
+        );
+
+    transform: skewX(-20deg);
+
+    transition: left 0.55s ease;
+
+    pointer-events: none;
+}
+
+
+/* Hover */
+
+.secondary-btn:hover {
+
+    color: #087b88;
+
+    transform: translateY(-4px);
+
+    border-color: #b9dce0;
+
+    box-shadow:
+        0 9px 0 #cbd9de,
+        0 16px 25px rgba(20, 48, 65, 0.14),
+        inset 0 1px 0 rgba(255,255,255,1);
+}
+
+
+/* Shine animation */
+
+.secondary-btn:hover::before {
+
+    left: 130%;
+}
+
+
+/* Click */
+
+.secondary-btn:active {
+
+    transform: translateY(4px);
+
+    box-shadow:
+        0 2px 0 #cbd9de,
+        0 5px 10px rgba(20, 48, 65, 0.10);
+}
+
+
+/* Map icon animation */
+
+.secondary-btn i {
+
+    transition:
+        transform 0.3s ease;
+}
+
+.secondary-btn:hover i {
+
+    transform:
+        rotate(-8deg)
+        scale(1.12);
+}
+
+
+/* =========================================================
+   BUTTON FOCUS
+========================================================= */
+
+.primary-btn:focus-visible,
+.secondary-btn:focus-visible {
+
+    outline: 3px solid rgba(8, 123, 136, 0.25);
+
+    outline-offset: 4px;
+}
+
+
+/* =========================================================
+   MOBILE BUTTON FIX
+========================================================= */
+
+@media (max-width: 650px) {
+
+    .hero-buttons {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 12px;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+
+        width: 100%;
+
+        height: 50px;
+    }
+}
+
+/* =========================================================
+   5. POPULAR SEARCHES
+========================================================= */
+
+.popular-searches {
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 7px;
+}
+
+.popular-title {
+    font-size: 11px;
+
+    font-weight: 600;
+
+    margin-right: 3px;
+}
+
+.popular-searches button {
+    border: 1px solid #e0e6eb;
+
+    background: #fafcfd;
+
+    color: #20364d;
+
+    padding: 6px 11px;
+
+    border-radius: 20px;
+
+    font-size: 10px;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.popular-searches button:hover {
+    border-color: var(--primary);
+
+    color: var(--primary);
+
+    background: #f1fbfb;
+}
+
+
+/* =========================================================
+   6. HERO RIGHT / BUILDING IMAGE
+========================================================= */
+
+.hero-right {
+    position: relative;
+
+    overflow: hidden;
+}
+
+.building-image {
+    position: absolute;
+
+    inset: 0;
+
+    overflow: hidden;
+}
+
+.building-image::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.97) 0%,
+            rgba(255, 255, 255, 0.30) 22%,
+            rgba(255, 255, 255, 0) 45%
+        );
+
+    pointer-events: none;
+}
+
+.building-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    /* Move image slightly to the left */
+    object-position: 42% center;
+
+    display: block;
+}
+
+/* =========================================================
+   8. LOCATION POINTS
+========================================================= */
+
+.location-point {
+    position: absolute;
+
+    z-index: 10;
+}
+
+.point-dot {
+    width: 24px;
+    height: 24px;
+
+    background: #20a895;
+
+    border: 4px solid white;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.20);
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color: white;
+
+    font-size: 10px;
+}
+
+.stair-dot {
+    background: #f1a000;
+}
+
+.destination-dot {
+    background: #ff6557;
+}
+
+/* =========================================================
+   HERO FLOATING CARDS - POSITION
+========================================================= */
+
+.current-point {
+    left: 28%;
+    top: 69%;
+}
+
+.stair-point {
+    left: 64%;
+    top: 57%;
+}
+
+.destination-point {
+    right: 9%;
+    top: 29%;
+}
+
+
+/* =========================================================
+   9. LOCATION CARDS
+========================================================= */
+
+.location-card {
+    position: absolute;
+
+    background: white;
+
+    min-width: 150px;
+
+    padding: 10px 12px;
+
+    border-radius: 30px;
+
+    box-shadow:
+        0 10px 25px rgba(17, 36, 54, 0.15);
+
+    color: #162c43;
+}
+
+.location-card::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: -8px;
+
+    left: 30px;
+
+    width: 16px;
+
+    height: 16px;
+
+    background: white;
+
+    transform: rotate(45deg);
+}
+
+.location-card .card-title {
+    display: block;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    margin-bottom: 1px;
+}
+
+.location-card strong {
+    display: block;
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+.location-card small {
+    display: block;
+
+    font-size: 9px;
+
+    color: #506379;
+
+    margin-top: 1px;
+}
+
+
+/* Current location card */
+
+.current-card {
+    left: 200px;
+
+    bottom: 55px;
+}
+
+
+/* Staircase card */
+
+.stair-card {
+    left: 100px;
+
+    bottom: 150px;
+
+    min-width: 145px;
+}
+
+
+/* Destination card */
+
+.destination-card {
+    right: -210px;
+
+    bottom: 85px;
+
+    min-width: 190px;
+}
+
+
+/* =========================================================
+   10. FEATURES SECTION
+========================================================= */
+
+.features-section {
+    margin: 0 35px;
+
+    height: 95px;
+
+    background: rgba(255, 255, 255, 0.97);
+
+    border: 1px solid #e8edf0;
+
+    border-radius: 13px;
+
+    box-shadow: 0 5px 18px rgba(22, 44, 65, 0.06);
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    padding: 15px 20px;
+
+    position: relative;
+
+    z-index: 20;
+}
+
+
+/* ---------------------------------------------------------
+   FEATURE
+--------------------------------------------------------- */
+
+.feature {
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    padding: 0 18px;
+
+    border-right: 1px solid #edf0f2;
+}
+
+.feature:last-child {
+    border-right: none;
+}
+
+
+/* ---------------------------------------------------------
+   FEATURE ICON
+--------------------------------------------------------- */
+
+.feature-icon {
+    min-width: 52px;
+
+    height: 52px;
+
+    border-radius: 13px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 21px;
+}
+
+.feature-icon.green {
+    color: var(--green);
+
+    background: #e5f6f3;
+}
+
+.feature-icon.purple {
+    color: var(--purple);
+
+    background: #efedff;
+}
+
+.feature-icon.yellow {
+    color: var(--yellow);
+
+    background: #fff4d9;
+}
+
+.feature-icon.blue {
+    color: var(--blue);
+
+    background: #e7f0ff;
+}
+
+
+/* ---------------------------------------------------------
+   FEATURE TEXT
+--------------------------------------------------------- */
+
+.feature h3 {
+    font-size: 13px;
+
+    margin-bottom: 3px;
+
+    color: #152b43;
+}
+
+.feature p {
+    font-size: 10px;
+
+    color: #53667a;
+
+    line-height: 1.5;
+
+    max-width: 160px;
+}
+
+
+/* =========================================================
+   11. INFORMATION SECTION
+========================================================= */
+
+.info-section {
+    margin: 18px 35px 0;
+
+    height: 175px;
+
+    background: white;
+
+    border: 1px solid #e8edf0;
+
+    border-radius: 13px;
+
+    display: grid;
+
+    grid-template-columns: 1.15fr 1.35fr 1.15fr;
+
+    overflow: hidden;
+
+    box-shadow: 0 5px 18px rgba(22, 44, 65, 0.05);
+}
+
+
+/* =========================================================
+   12. ABOUT SECTION
+========================================================= */
+
+.about-box {
+    padding: 20px 25px;
+
+    border-right: 1px solid #edf0f2;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+.about-box h2,
+.how-box h2 {
+    font-size: 14px;
+
+    margin-bottom: 8px;
+}
+
+.about-box p {
+    color: #586b7e;
+
+    font-size: 10px;
+
+    line-height: 1.6;
+
+    max-width: 260px;
+}
+
+
+/* ---------------------------------------------------------
+   ABOUT ILLUSTRATION
+--------------------------------------------------------- */
+
+.about-illustration {
+    position: absolute;
+
+    right: 18px;
+
+    bottom: 5px;
+
+    width: 95px;
+
+    height: 90px;
+
+    opacity: 0.9;
+}
+
+.illustration-map {
+    position: absolute;
+
+    width: 72px;
+
+    height: 72px;
+
+    right: 0;
+
+    top: 0;
+
+    background: #edf5f5;
+
+    border-radius: 10px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color: var(--primary);
+
+    font-size: 32px;
+}
+
+.illustration-person {
+    position: absolute;
+
+    left: 12px;
+
+    bottom: 0;
+
+    width: 42px;
+
+    height: 52px;
+
+    background: #dbecef;
+
+    border-radius: 25px 25px 7px 7px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color: #17384a;
+
+    font-size: 25px;
+}
+
+
+/* =========================================================
+   13. STATISTICS
+========================================================= */
+
+.stats-box {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    align-items: center;
+
+    padding: 15px 10px;
+}
+
+.stat {
+    text-align: center;
+
+    border-right: 1px solid #edf0f2;
+
+    min-height: 110px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+.stat:last-child {
+    border-right: none;
+}
+
+
+/* ---------------------------------------------------------
+   STAT ICON
+--------------------------------------------------------- */
+
+.stat-icon {
+    width: 36px;
+
+    height: 36px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #e7f6f3;
+
+    color: var(--green);
+
+    margin-bottom: 5px;
+
+    font-size: 16px;
+}
+
+.purple-icon {
+    background: #f0edff;
+
+    color: var(--purple);
+}
+
+.yellow-icon {
+    background: #fff3d6;
+
+    color: var(--yellow);
+}
+
+.blue-icon {
+    background: #e6f0ff;
+
+    color: var(--blue);
+}
+
+
+/* ---------------------------------------------------------
+   STAT TEXT
+--------------------------------------------------------- */
+
+.stat strong {
+    font-size: 22px;
+
+    line-height: 1;
+
+    margin-bottom: 4px;
+}
+
+.stat span {
+    font-size: 9px;
+
+    color: #43576d;
+}
+
+
+/* =========================================================
+   14. HOW IT WORKS
+========================================================= */
+
+.how-box {
+    padding: 20px 22px;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+/* ---------------------------------------------------------
+   STEPS
+--------------------------------------------------------- */
+
+.step {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 6px;
+
+    position: relative;
+
+    z-index: 2;
+}
+
+.step span {
+    width: 18px;
+
+    height: 18px;
+
+    background: var(--primary);
+
+    color: white;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    flex-shrink: 0;
+}
+
+.step p {
+    font-size: 9px;
+
+    color: #354b62;
+}
+
+
+/* =========================================================
+   15. PHONE ILLUSTRATION
+========================================================= */
+
+.phone {
+    position: absolute;
+
+    right: 20px;
+
+    bottom: 8px;
+
+    width: 58px;
+
+    height: 110px;
+
+    background: #e8f3f4;
+
+    border: 4px solid #eef4f5;
+
+    border-radius: 14px;
+
+    box-shadow: 0 7px 17px rgba(15, 47, 61, 0.12);
+
+    transform: rotate(3deg);
+}
+
+.phone-screen {
+    position: absolute;
+
+    inset: 6px;
+
+    background: white;
+
+    border-radius: 8px;
+
+    overflow: hidden;
+}
+
+.phone-screen::before {
+    content: "";
+
+    position: absolute;
+
+    top: 7px;
+
+    left: 7px;
+
+    right: 7px;
+
+    height: 6px;
+
+    background: #dceff0;
+
+    border-radius: 4px;
+}
+
+.phone-map-line {
+    position: absolute;
+
+    width: 3px;
+
+    height: 58px;
+
+    background: var(--primary);
+
+    left: 26px;
+
+    top: 25px;
+
+    transform: rotate(30deg);
+
+    border-radius: 5px;
+}
+
+.phone-start,
+.phone-destination {
+    position: absolute;
+
+    width: 12px;
+
+    height: 12px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color: white;
+
+    font-size: 6px;
+}
+
+.phone-start {
+    background: #20a895;
+
+    left: 14px;
+
+    top: 35px;
+}
+
+.phone-destination {
+    background: #ff6355;
+
+    right: 12px;
+
+    bottom: 23px;
+}
+
+
+/* =========================================================
+   16. DARK MODE
+========================================================= */
+
+.dark-mode {
+    --background: #0d1922;
+
+    --white: #14232e;
+
+    --text: #eaf3f5;
+
+    --text-light: #aabac5;
+
+    background: #0d1922;
+
+    color: #eaf3f5;
+}
+
+.dark-mode .navbar,
+.dark-mode .hero,
+.dark-mode .features-section,
+.dark-mode .info-section {
+    background: #14232e;
+}
+
+.dark-mode .theme-btn {
+    background: #14232e;
+
+    color: #eaf3f5;
+
+    border-color: #2b3d49;
+}
+
+.dark-mode .brand-text h2,
+.dark-mode .hero h1,
+.dark-mode .feature h3,
+.dark-mode .about-box h2,
+.dark-mode .how-box h2 {
+    color: #edf7f8;
+}
+
+.dark-mode .brand-text span,
+.dark-mode .hero-description,
+.dark-mode .feature p,
+.dark-mode .about-box p,
+.dark-mode .step p {
+    color: #a9bbc6;
+}
+
+.dark-mode .secondary-btn {
+    background: #14232e;
+
+    color: #edf7f8;
+
+    border-color: #334954;
+}
+
+.dark-mode .popular-searches button {
+    background: #182b37;
+
+    color: #dce9ed;
+
+    border-color: #344a56;
+}
+
+.dark-mode .location-card {
+    background: #14232e;
+
+    color: #edf7f8;
+}
+
+.dark-mode .location-card::after {
+    background: #14232e;
+}
+
+.dark-mode .location-card small {
+    color: #9fb2be;
+}
+
+
+/* =========================================================
+   17. LARGE DESKTOP
+========================================================= */
+
+@media (min-width: 1600px) {
+
+    .navbar {
+        padding: 0 40px;
+    }
+
+    .hero-left {
+        padding-left: 80px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    .features-section {
+        margin-left: 45px;
+
+        margin-right: 45px;
+    }
+
+    .info-section {
+        margin-left: 45px;
+
+        margin-right: 45px;
+    }
+}
+
+
+/* =========================================================
+   18. LAPTOP
+========================================================= */
+
+@media (max-width: 1250px) {
+
+    .navbar {
+        padding: 0 20px;
+
+        gap: 10px;
+    }
+
+    .brand {
+        min-width: 240px;
+    }
+
+    .nav-link {
+        padding: 9px 7px;
+
+        font-size: 12px;
+    }
+
+    .nav-link i {
+        font-size: 14px;
+    }
+
+    .hero-left {
+        padding-left: 40px;
+    }
+
+    .hero h1 {
+        font-size: 39px;
+    }
+
+    .feature {
+        padding: 0 12px;
+
+        gap: 9px;
+    }
+
+    .feature-icon {
+        min-width: 45px;
+
+        height: 45px;
+
+        font-size: 18px;
+    }
+
+    .feature h3 {
+        font-size: 12px;
+    }
+
+    .feature p {
+        font-size: 9px;
+    }
+}
+
+
+/* =========================================================
+   19. TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    body {
+        overflow-y: auto;
+    }
+
+    .navbar {
+        height: 68px;
+    }
+
+    .brand {
+        min-width: 0;
+
+        flex: 1;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .hero {
+        height: auto;
+
+        min-height: 760px;
+
+        grid-template-columns: 1fr;
+    }
+
+    .hero-left {
+        padding: 50px 40px;
+
+        background: white;
+    }
+
+    .hero-right {
+        height: 400px;
+    }
+
+    .features-section {
+        height: auto;
+
+        grid-template-columns: repeat(2, 1fr);
+
+        gap: 20px;
+
+        padding: 20px;
+    }
+
+    .feature {
+        border-right: none;
+
+        padding: 10px;
+    }
+
+    .info-section {
+        height: auto;
+
+        grid-template-columns: 1fr;
+    }
+
+    .about-box {
+        border-right: none;
+
+        border-bottom: 1px solid #edf0f2;
+
+        min-height: 160px;
+    }
+
+    .stats-box {
+        min-height: 160px;
+    }
+
+    .how-box {
+        min-height: 170px;
+    }
+}
+
+
+/* =========================================================
+   20. MOBILE
+========================================================= */
+
+@media (max-width: 650px) {
+
+    .navbar {
+        height: 65px;
+
+        padding: 0 15px;
+    }
+
+    .brand-logo {
+        width: 35px;
+
+        height: 35px;
+
+        border-width: 3px;
+
+        font-size: 14px;
+    }
+
+    .brand-text h2 {
+        font-size: 17px;
+    }
+
+    .brand-text span {
+        font-size: 9px;
+    }
+
+    .theme-btn {
+        width: 38px;
+
+        height: 38px;
+
+        font-size: 15px;
+    }
+
+
+    /* HERO */
+
+    .hero {
+        min-height: 0;
+
+        display: flex;
+
+        flex-direction: column;
+    }
+
+    .hero-left {
+        padding: 40px 22px;
+
+        order: 1;
+    }
+
+    .hero-right {
+        height: 330px;
+
+        order: 2;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+
+        letter-spacing: -1.3px;
+    }
+
+    .hero-description {
+        font-size: 13px;
+
+        line-height: 1.7;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 9px;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+        width: 100%;
+    }
+
+    .popular-searches {
+        align-items: flex-start;
+    }
+
+    .popular-title {
+        width: 100%;
+
+        margin-bottom: 2px;
+    }
+
+
+    /* MAP CARDS */
+
+    .destination-card {
+        right: -75px;
+
+        transform: scale(0.8);
+
+        transform-origin: bottom right;
+    }
+
+    .stair-card {
+        transform: scale(0.8);
+
+        transform-origin: bottom left;
+    }
+
+    .current-card {
+        transform: scale(0.8);
+
+        transform-origin: bottom left;
+    }
+
+
+    /* FEATURES */
+
+    .features-section {
+        margin: 20px 15px;
+
+        height: auto;
+
+        grid-template-columns: 1fr;
+
+        padding: 15px;
+    }
+
+    .feature {
+        padding: 10px 5px;
+    }
+
+
+    /* INFORMATION */
+
+    .info-section {
+        margin: 20px 15px 25px;
+
+        height: auto;
+    }
+
+    .about-box {
+        padding: 22px;
+    }
+
+    .stats-box {
+        grid-template-columns: repeat(2, 1fr);
+
+        padding: 10px;
+    }
+
+    .stat {
+        min-height: 100px;
+    }
+
+    .stat:nth-child(2) {
+        border-right: none;
+    }
+
+    .how-box {
+        min-height: 180px;
+
+        padding: 22px;
+    }
+}
+
+
+/* =========================================================
+   21. VERY SMALL MOBILE
+========================================================= */
+
+@media (max-width: 400px) {
+
+    .brand-text span {
+        display: none;
+    }
+
+    .hero h1 {
+        font-size: 31px;
+    }
+
+    .hero-badge {
+        font-size: 10px;
+    }
+
+    .popular-searches button {
+        font-size: 9px;
+
+        padding: 5px 9px;
+    }
+
+    .hero-right {
+        height: 280px;
+    }
+
+    .location-card {
+        transform: scale(0.75);
+    }
+
+    .destination-card {
+        right: -70px;
+    }
+}
+/* =========================================================
+   REMOVE LOCATION DOTS
+========================================================= */
+
+.current-point .point-dot,
+.stair-point .point-dot,
+.destination-point .point-dot {
+    display: none;
+}
+/* =========================================================
+   PREMIUM 3D HERO BUTTONS
+========================================================= */
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+
+/* =========================================================
+   COMMON BUTTON
+========================================================= */
+
+.primary-btn,
+.secondary-btn {
+
+    position: relative;
+
+    height: 52px;
+
+    padding: 0 23px;
+
+    border-radius: 15px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    text-decoration: none;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.1px;
+
+    cursor: pointer;
+
+    overflow: hidden;
+
+    transform: translateY(0);
+
+    transition:
+        transform 0.25s cubic-bezier(.2,.8,.2,1),
+        box-shadow 0.25s ease,
+        border-color 0.25s ease,
+        filter 0.25s ease;
+
+    isolation: isolate;
+}
+
+
+/* =========================================================
+   START NAVIGATION
+   PREMIUM 3D TEAL BUTTON
+========================================================= */
+
+.primary-btn {
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            135deg,
+            #19aeb8 0%,
+            #078894 45%,
+            #056875 100%
+        );
+
+    border: 1px solid rgba(255,255,255,0.35);
+
+    /* REAL 3D DEPTH */
+
+    box-shadow:
+
+        /* bottom thickness */
+        0 6px 0 #045460,
+
+        /* outer glow */
+        0 12px 24px rgba(4, 100, 112, 0.28),
+
+        /* top highlight */
+        inset 0 1px 0 rgba(255,255,255,0.55),
+
+        /* inner shadow */
+        inset 0 -5px 10px rgba(0,0,0,0.12);
+}
+
+
+/* =========================================================
+   GLASS SHINE
+========================================================= */
+
+.primary-btn::before,
+.secondary-btn::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: -20%;
+
+    left: -120%;
+
+    width: 65%;
+
+    height: 140%;
+
+    background:
+        linear-gradient(
+            105deg,
+            transparent 20%,
+            rgba(255,255,255,0.45) 50%,
+            transparent 80%
+        );
+
+    transform: skewX(-20deg);
+
+    transition: left 0.65s ease;
+
+    z-index: -1;
+}
+
+
+/* =========================================================
+   TOP GLOW LINE
+========================================================= */
+
+.primary-btn::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: 12%;
+
+    right: 12%;
+
+    height: 2px;
+
+    border-radius: 20px;
+
+    background: rgba(255,255,255,0.55);
+
+    filter: blur(0.5px);
+}
+
+
+/* =========================================================
+   PRIMARY HOVER
+========================================================= */
+
+.primary-btn:hover {
+
+    transform:
+        translateY(-6px)
+        scale(1.025);
+
+    filter: brightness(1.08);
+
+    box-shadow:
+
+        0 10px 0 #045460,
+
+        0 20px 35px rgba(4, 100, 112, 0.36),
+
+        0 0 25px rgba(20, 180, 190, 0.18),
+
+        inset 0 1px 0 rgba(255,255,255,0.65),
+
+        inset 0 -5px 10px rgba(0,0,0,0.10);
+}
+
+
+/* Shine sweeps across button */
+
+.primary-btn:hover::before,
+.secondary-btn:hover::before {
+
+    left: 135%;
+}
+
+
+/* =========================================================
+   PRIMARY CLICK
+========================================================= */
+
+.primary-btn:active {
+
+    transform:
+        translateY(4px)
+        scale(0.98);
+
+    box-shadow:
+
+        0 2px 0 #045460,
+
+        0 5px 12px rgba(4,100,112,0.25),
+
+        inset 0 3px 8px rgba(0,0,0,0.18);
+}
+
+
+/* =========================================================
+   START NAVIGATION ICON
+========================================================= */
+
+.primary-btn i:first-child {
+
+    font-size: 17px;
+
+    transition:
+        transform 0.3s ease;
+}
+
+.primary-btn:hover i:first-child {
+
+    transform:
+        translateX(-2px)
+        rotate(-8deg)
+        scale(1.12);
+}
+
+
+/* =========================================================
+   ARROW
+========================================================= */
+
+.primary-btn i:last-child {
+
+    transition:
+        transform 0.3s cubic-bezier(.2,.8,.2,1);
+}
+
+.primary-btn:hover i:last-child {
+
+    transform:
+        translateX(6px);
+}
+
+
+/* =========================================================
+   EXPLORE MAPS
+   PREMIUM WHITE GLASS 3D BUTTON
+========================================================= */
+
+.secondary-btn {
+
+    color: #17364b;
+
+    background:
+        linear-gradient(
+            145deg,
+            #ffffff 0%,
+            #f9fcfd 45%,
+            #eaf2f4 100%
+        );
+
+    border: 1px solid #d8e4e8;
+
+    box-shadow:
+
+        /* 3D bottom */
+        0 6px 0 #c9d8dd,
+
+        /* shadow */
+        0 12px 23px rgba(20,48,65,0.12),
+
+        /* glass highlight */
+        inset 0 1px 0 rgba(255,255,255,1),
+
+        /* inner depth */
+        inset 0 -4px 9px rgba(40,80,90,0.06);
+}
+
+
+/* =========================================================
+   SECONDARY TOP LIGHT
+========================================================= */
+
+.secondary-btn::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: 12%;
+
+    right: 12%;
+
+    height: 2px;
+
+    border-radius: 20px;
+
+    background: rgba(255,255,255,0.95);
+}
+
+
+/* =========================================================
+   EXPLORE HOVER
+========================================================= */
+
+.secondary-btn:hover {
+
+    color: #087b88;
+
+    transform:
+        translateY(-6px)
+        scale(1.025);
+
+    border-color: #a6d3d8;
+
+    box-shadow:
+
+        0 10px 0 #bfcfd4,
+
+        0 20px 32px rgba(8,123,136,0.16),
+
+        0 0 20px rgba(8,123,136,0.08),
+
+        inset 0 1px 0 #ffffff,
+
+        inset 0 -4px 8px rgba(8,123,136,0.05);
+}
+
+
+/* =========================================================
+   EXPLORE CLICK
+========================================================= */
+
+.secondary-btn:active {
+
+    transform:
+        translateY(4px)
+        scale(0.98);
+
+    box-shadow:
+
+        0 2px 0 #bfcfd4,
+
+        0 5px 12px rgba(20,48,65,0.10),
+
+        inset 0 3px 7px rgba(20,48,65,0.10);
+}
+
+
+/* =========================================================
+   MAP ICON
+========================================================= */
+
+.secondary-btn i {
+
+    font-size: 17px;
+
+    transition:
+        transform 0.35s cubic-bezier(.2,.8,.2,1);
+}
+
+.secondary-btn:hover i {
+
+    transform:
+        rotate(-10deg)
+        scale(1.15);
+}
+
+
+/* =========================================================
+   KEYBOARD ACCESSIBILITY
+========================================================= */
+
+.primary-btn:focus-visible,
+.secondary-btn:focus-visible {
+
+    outline: none;
+
+    box-shadow:
+        0 0 0 4px rgba(8,123,136,0.20),
+        0 8px 0 #045460,
+        0 15px 25px rgba(8,123,136,0.25);
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 650px) {
+
+    .hero-buttons {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 13px;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+
+        width: 100%;
+
+        height: 52px;
+    }
+}
+/* =========================================================
+   INDEPENDENT FLOATING ONLY
+========================================================= */
+
+.current-point .location-card {
+    animation: floatCurrent 3.2s ease-in-out infinite;
+}
+
+.stair-point .location-card {
+    animation: floatStair 4.1s ease-in-out infinite;
+}
+
+.destination-point .location-card {
+    animation: floatDestination 3.7s ease-in-out infinite;
+}
+
+
+/* Current point */
+
+@keyframes floatCurrent {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+
+/* Staircase */
+
+@keyframes floatStair {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+
+/* Destination */
+
+@keyframes floatDestination {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
