@@ -881,51 +881,134 @@ body {
    5. POPULAR SEARCHES
 ========================================================= */
 
-.popular-searches {
-    display: flex;
-
-    align-items: center;
-
-    flex-wrap: wrap;
-
-    gap: 7px;
-}
-
-.popular-title {
-    font-size: 11px;
-
-    font-weight: 600;
-
-    margin-right: 3px;
-}
+/* =========================================================
+   PREMIUM 3D POPULAR SEARCH BUTTONS
+========================================================= */
 
 .popular-searches button {
-    border: 1px solid #e0e6eb;
+    position: relative;
 
-    background: #fafcfd;
+    padding: 10px 18px;
 
-    color: #20364d;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 12px;
 
-    padding: 6px 11px;
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #eef7f8
+    );
 
-    border-radius: 20px;
+    color: #164e63;
 
-    font-size: 10px;
+    font-size: 13px;
+    font-weight: 600;
 
     cursor: pointer;
 
-    transition: all 0.2s ease;
+    overflow: hidden;
+
+    /* 3D depth */
+    box-shadow:
+        0 4px 0 #cbdde0,
+        0 8px 15px rgba(20, 60, 75, 0.12);
+
+    transform: translateY(0);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
 }
+
+
+/* =========================================================
+   SHINE EFFECT
+========================================================= */
+
+.popular-searches button::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -120%;
+
+    width: 70%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.8),
+        transparent
+    );
+
+    transform: skewX(-20deg);
+
+    transition: left 0.55s ease;
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   HOVER
+========================================================= */
 
 .popular-searches button:hover {
-    border-color: var(--primary);
 
-    color: var(--primary);
+    transform:
+        translateY(-5px)
+        scale(1.03);
 
-    background: #f1fbfb;
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #e4f6f7
+    );
+
+    box-shadow:
+        0 7px 0 #c3d8dc,
+        0 14px 25px rgba(20, 60, 75, 0.18);
 }
 
 
+/* Shine moves across button */
+
+.popular-searches button:hover::after {
+
+    left: 130%;
+}
+
+
+/* =========================================================
+   CLICK / PRESS
+========================================================= */
+
+.popular-searches button:active {
+
+    transform:
+        translateY(2px)
+        scale(0.98);
+
+    box-shadow:
+        0 2px 0 #cbdde0,
+        0 4px 8px rgba(20, 60, 75, 0.12);
+}
+
+
+/* =========================================================
+   FOCUS
+========================================================= */
+
+.popular-searches button:focus-visible {
+
+    outline: 2px solid #38b8c5;
+
+    outline-offset: 3px;
+}
 /* =========================================================
    6. HERO RIGHT / BUILDING IMAGE
 ========================================================= */
@@ -967,10 +1050,15 @@ body {
     height: 100%;
     object-fit: cover;
 
-    /* Move image slightly to the left */
+    /* Keep your current image position */
     object-position: 42% center;
 
     display: block;
+
+    /* Parallax */
+    transform: translate3d(0, 0, 0) scale(1.03);
+    transition: transform 0.12s ease-out;
+    will-change: transform;
 }
 
 /* =========================================================
@@ -1276,6 +1364,7 @@ body {
 
     box-shadow: 0 5px 18px rgba(22, 44, 65, 0.05);
 }
+
 
 
 /* =========================================================
@@ -1904,7 +1993,19 @@ body {
         min-height: 170px;
     }
 }
+/* =========================================================
+   ANIMATED STATISTICS
+========================================================= */
 
+.stat strong {
+    display: inline-block;
+
+    transition: transform 0.3s ease;
+}
+
+.stat:hover strong {
+    transform: scale(1.08);
+}
 
 /* =========================================================
    20. MOBILE
@@ -2594,4 +2695,164 @@ body {
     50% {
         transform: translateY(-6px);
     }
+}
+/* =========================================================
+   HERO IMAGE PARALLAX
+========================================================= */
+
+.parallax-image {
+    transition: transform 0.15s ease-out;
+    will-change: transform;
+}
+.building-image {
+    overflow: hidden;
+}
+
+.building-image img {
+    transition: transform 0.15s ease-out;
+    will-change: transform;
+}
+
+/* =========================================================
+   ANIMATED NAVIGATION ROUTE
+========================================================= */
+
+.navigation-route {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+    z-index: 2;
+}
+
+.route-line {
+    fill: none;
+
+    stroke: #2563eb;
+    stroke-width: 5;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    stroke-dasharray: 12 12;
+
+    animation: routeMove 1s linear infinite;
+}
+
+
+/* Moving route */
+
+@keyframes routeMove {
+
+    to {
+        stroke-dashoffset: -24;
+    }
+
+}
+/* =========================================================
+   3D FLOATING FEATURE CARDS
+========================================================= */
+
+.feature {
+    position: relative;
+
+    transform: translateY(0);
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+
+    transform-style: preserve-3d;
+
+    will-change: transform;
+
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   HOVER - 3D FLOAT
+========================================================= */
+
+.feature:hover {
+
+    transform:
+        translateY(-10px)
+        rotateX(2deg)
+        rotateY(-2deg);
+
+    box-shadow:
+        0 8px 0 rgba(200, 215, 220, 0.75),
+        0 18px 30px rgba(20, 50, 65, 0.16),
+        0 30px 50px rgba(20, 50, 65, 0.10);
+}
+
+
+/* =========================================================
+   FEATURE ICON
+========================================================= */
+
+.feature-icon {
+
+    transition:
+        transform 0.35s ease;
+}
+
+
+/* Icon floats upward */
+
+.feature:hover .feature-icon {
+
+    transform:
+        translateY(-6px)
+        translateZ(15px)
+        scale(1.08);
+}
+
+
+/* =========================================================
+   HEADING
+========================================================= */
+
+.feature h3 {
+
+    transition:
+        transform 0.35s ease;
+}
+
+.feature:hover h3 {
+
+    transform:
+        translateZ(8px);
+}
+
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.feature p {
+
+    transition:
+        transform 0.35s ease;
+}
+
+.feature:hover p {
+
+    transform:
+        translateZ(5px);
+}
+
+
+/* =========================================================
+   CLICK / PRESS
+========================================================= */
+
+.feature:active {
+
+    transform:
+        translateY(-3px)
+        scale(0.99);
 }

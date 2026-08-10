@@ -102,8 +102,8 @@
         </h1>
 
         <p class="hero-description">
-            IndoorNav helps you navigate through Kongu Engineering
-            College with ease. Find classrooms, labs, departments,
+            IndoorNav helps you navigate through KEC IT park
+             with ease. Find classrooms, labs,
             and important locations in just a few clicks.
         </p>
 
@@ -132,10 +132,10 @@
                 Popular Searches:
             </span>
 
-            <button>CSE HoD Room</button>
+            <button>HoD Room</button>
             <button>Library</button>
             <button>Seminar Hall</button>
-            <button>ITP Block</button>
+            <button>TBI</button>
 
         </div>
 
@@ -146,13 +146,18 @@
 
     <div class="hero-right">
 
-        <div class="building-image">
+       <div class="building-image">
 
-            <img
-                src="ITP_image.jpg"
-                alt="Kongu College"
-            >
+    <img
+        src="ITP_image.jpg"
+        alt="Kongu College"
+        class="parallax-image"
+    >
 
+
+    
+
+</div>
             <!-- Current location -->
 
             <div class="location-point current-point">
@@ -300,7 +305,7 @@
 
         <p>
             IndoorNav is an intelligent indoor navigation system
-            designed for Kongu Engineering College to help students,
+            designed for KEC IT park to help students,
             faculty, and visitors find the shortest and easiest routes.
         </p>
 
@@ -447,41 +452,88 @@
 
 <script>
 
-    /* Simple theme button interaction */
+/* =========================================================
+   POPULAR SEARCH BUTTONS
+========================================================= */
 
-    const themeButton = document.querySelector(".theme-btn");
+document.querySelectorAll(".popular-searches button")
+    .forEach(button => {
 
-    themeButton.addEventListener("click", () => {
+        button.addEventListener("click", () => {
 
-        document.body.classList.toggle("dark-mode");
+            alert(
+                "Selected location: " +
+                button.textContent.trim()
+            );
 
-        const icon = themeButton.querySelector("i");
-
-        if (document.body.classList.contains("dark-mode")) {
-            icon.className = "fa-regular fa-moon";
-        } else {
-            icon.className = "fa-regular fa-sun";
-        }
+        });
 
     });
 
 
-    /* Popular search buttons */
+/* =========================================================
+   HERO IMAGE PARALLAX
+========================================================= */
 
-    document.querySelectorAll(".popular-searches button")
-        .forEach(button => {
+document.addEventListener("DOMContentLoaded", function () {
 
-            button.addEventListener("click", () => {
+    const container = document.querySelector(".building-image");
+    const image = container ? container.querySelector("img") : null;
 
-                alert(
-                    "Selected location: " +
-                    button.textContent
-                );
 
-            });
+    /* Check whether elements exist */
 
-        });
+    if (!container || !image) {
 
+        console.log("Parallax image not found");
+
+        return;
+    }
+
+
+    /* Mouse movement */
+
+    container.addEventListener("pointermove", function (event) {
+
+        const rect = container.getBoundingClientRect();
+
+
+        /* Mouse position inside container */
+
+        const x =
+            (event.clientX - rect.left) / rect.width;
+
+        const y =
+            (event.clientY - rect.top) / rect.height;
+
+
+        /* Calculate movement */
+
+        const moveX = (x - 0.5) * 16;
+        const moveY = (y - 0.5) * 10;
+
+
+        /* Move image */
+
+        image.style.transform =
+            `translate3d(${moveX}px, ${moveY}px, 0) scale(1.03)`;
+
+    });
+
+
+    /* Reset image when mouse leaves */
+
+    container.addEventListener("pointerleave", function () {
+
+        image.style.transform =
+            "translate3d(0, 0, 0) scale(1.03)";
+
+    });
+
+});
+
+
+</script>
 </script>
 
 </body>
