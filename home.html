@@ -6,19 +6,12 @@
 
     <title>IndoorNav | Kongu Engineering College</title>
 
-    <!-- Google Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet"
-    >
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Font Awesome -->
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-    >
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -32,7 +25,6 @@
 <header class="navbar">
 
     <div class="brand">
-
         <div class="brand-logo">
             <i class="fa-solid fa-location-dot"></i>
         </div>
@@ -41,13 +33,10 @@
             <h2>IndoorNavigation</h2>
             <span>Kongu Engineering College</span>
         </div>
-
     </div>
 
-
     <nav class="nav-links">
-
-        <a href="#" class="nav-link active">
+        <a href="home.html" class="nav-link active">
             <i class="fa-solid fa-house"></i>
             <span>Home</span>
         </a>
@@ -67,28 +56,25 @@
             <span>Favourites</span>
         </a>
 
-        <a href="#" class="nav-link">
+        <a href="about.html" class="nav-link">
             <i class="fa-solid fa-circle-info"></i>
             <span>About</span>
         </a>
 
-        <a href="#" class="nav-link">
+        <a href="help.html" class="nav-link">
             <i class="fa-regular fa-circle-question"></i>
             <span>Help</span>
         </a>
-
     </nav>
 
 </header>
 
 
 <!-- =========================================================
-     HERO SECTION
+     HERO
 ========================================================= -->
 
 <section class="hero">
-
-    <!-- LEFT SIDE -->
 
     <div class="hero-left">
 
@@ -102,14 +88,12 @@
         </h1>
 
         <p class="hero-description">
-            IndoorNav helps you navigate through KEC IT park
-             with ease. Find classrooms, labs,
-            and important locations in just a few clicks.
+            IndoorNav helps you navigate through KEC IT Park
+            with ease. Find classrooms, labs, and important
+            locations in just a few clicks.
         </p>
 
-
         <div class="hero-buttons">
-
             <a href="#" class="primary-btn">
                 <i class="fa-regular fa-paper-plane"></i>
                 Start Navigation
@@ -120,95 +104,62 @@
                 <i class="fa-regular fa-map"></i>
                 Explore Maps
             </a>
-
         </div>
 
-
-        <!-- Popular Searches -->
-
         <div class="popular-searches">
-
-            <span class="popular-title">
-                Popular Searches:
-            </span>
-
+            <span class="popular-title">Popular Searches:</span>
             <button>HoD Room</button>
             <button>Library</button>
             <button>Seminar Hall</button>
             <button>TBI</button>
-
         </div>
 
     </div>
 
 
-    <!-- RIGHT SIDE -->
-
     <div class="hero-right">
 
-       <div class="building-image">
+        <div class="building-image">
+            <img src="ITP_image.jpg"
+                 alt="Kongu Engineering College IT Park"
+                 class="parallax-image">
+        </div>
 
-    <img
-        src="ITP_image.jpg"
-        alt="Kongu College"
-        class="parallax-image"
-    >
-
-
-    
-
-</div>
-            <!-- Current location -->
-
-            <div class="location-point current-point">
-                <div class="point-dot">
-                    <i class="fa-solid fa-location-dot"></i>
-                </div>
-
-                <div class="location-card current-card">
-
-                    <span class="card-title">
-                        Main Entrance
-                    </span>
-
-                    
-                </div>
+        <!-- Current location -->
+        <div class="location-point current-point">
+            <div class="point-dot">
+                <i class="fa-solid fa-location-dot"></i>
             </div>
 
+            <div class="location-card current-card">
+                <span class="card-title">Main Entrance</span>
+            </div>
+        </div>
 
-            <!-- Staircase -->
 
-            <div class="location-point stair-point">
+        <!-- Staircase -->
+        <div class="location-point stair-point">
 
-                <div class="point-dot stair-dot">
-                    <i class="fa-solid fa-stairs"></i>
-                </div>
-
-                <div class="location-card stair-card">
-
-                    <span class="card-title">
-                        ITPSecondFloor
-                    </span>
-
+            <div class="point-dot stair-dot">
+                <i class="fa-solid fa-stairs"></i>
             </div>
 
+            <div class="location-card stair-card">
+                <span class="card-title">ITP First Floor</span>
+            </div>
 
-            <!-- Destination -->
+        </div>
 
-            <div class="location-point destination-point">
 
-                <div class="point-dot destination-dot">
-                    <i class="fa-solid fa-location-dot"></i>
-                </div>
+        <!-- Destination -->
+        <div class="location-point destination-point">
 
-                <div class="location-card destination-card">
+            <div class="point-dot destination-dot">
+                <i class="fa-solid fa-location-dot"></i>
+            </div>
 
-                    <span class="card-title">
-                        ITP FirstFloor
-                    </span>
-
-                </div>
-
+            <div class="location-card destination-card">
+                <span class="card-title">ITP Second Floor</span>
             </div>
 
         </div>
@@ -225,66 +176,50 @@
 <section class="features-section">
 
     <div class="feature">
-
         <div class="feature-icon green">
             <i class="fa-regular fa-map"></i>
         </div>
 
         <div>
             <h3>Multi-Floor Navigation</h3>
-            <p>
-                Navigate across multiple floors seamlessly.
-            </p>
+            <p>Navigate across multiple floors seamlessly.</p>
         </div>
-
     </div>
 
 
     <div class="feature">
-
         <div class="feature-icon purple">
             <i class="fa-solid fa-location-dot"></i>
         </div>
 
         <div>
-            <h3>Accurate & Smart</h3>
-            <p>
-                Optimized routes using advanced path finding algorithms.
-            </p>
+            <h3>Accurate &amp; Smart</h3>
+            <p>Optimized routes using advanced path finding algorithms.</p>
         </div>
-
     </div>
 
 
     <div class="feature">
-
         <div class="feature-icon yellow">
             <i class="fa-regular fa-building"></i>
         </div>
 
         <div>
             <h3>Explore Easily</h3>
-            <p>
-                Browse maps and discover important locations.
-            </p>
+            <p>Browse maps and discover important locations.</p>
         </div>
-
     </div>
 
 
     <div class="feature">
-
         <div class="feature-icon blue">
             <i class="fa-regular fa-compass"></i>
         </div>
 
         <div>
             <h3>Real-time Guidance</h3>
-            <p>
-                Step-by-step directions to reach your destination.
-            </p>
+            <p>Step-by-step directions to reach your destination.</p>
         </div>
-
     </div>
 
 </section>
@@ -296,17 +231,14 @@
 
 <section class="info-section">
 
-
-    <!-- ABOUT -->
-
     <div class="about-box">
 
         <h2>About IndoorNav</h2>
 
         <p>
             IndoorNav is an intelligent indoor navigation system
-            designed for KEC IT park to help students,
-            faculty, and visitors find the shortest and easiest routes.
+            designed for KEC IT Park to help students, faculty,
+            and visitors find the shortest and easiest routes.
         </p>
 
         <div class="about-illustration">
@@ -322,115 +254,69 @@
     </div>
 
 
-    <!-- STATISTICS -->
-
     <div class="stats-box">
 
         <div class="stat">
-
             <div class="stat-icon">
                 <i class="fa-regular fa-building"></i>
             </div>
-
             <strong>1</strong>
             <span>Buildings</span>
-
         </div>
 
-
         <div class="stat">
-
             <div class="stat-icon purple-icon">
                 <i class="fa-solid fa-stairs"></i>
             </div>
-
             <strong>3</strong>
             <span>Floors</span>
-
         </div>
 
-
         <div class="stat">
-
             <div class="stat-icon yellow-icon">
                 <i class="fa-regular fa-map"></i>
             </div>
-
             <strong>200+</strong>
             <span>Rooms</span>
-
         </div>
 
-
         <div class="stat">
-
             <div class="stat-icon blue-icon">
                 <i class="fa-solid fa-location-dot"></i>
             </div>
-
             <strong>50+</strong>
             <span>Key Locations</span>
-
         </div>
 
     </div>
 
 
-    <!-- HOW IT WORKS -->
-
     <div class="how-box">
 
         <h2>How It Works</h2>
 
-
         <div class="step">
-
             <span>1</span>
-
-            <p>
-                Select your starting location
-            </p>
-
+            <p>Select your starting location</p>
         </div>
 
-
         <div class="step">
-
             <span>2</span>
-
-            <p>
-                Choose your destination
-            </p>
-
+            <p>Choose your destination</p>
         </div>
 
-
         <div class="step">
-
             <span>3</span>
-
-            <p>
-                Click on Find Route
-            </p>
-
+            <p>Click on Find Route</p>
         </div>
-
 
         <div class="step">
-
             <span>4</span>
-
-            <p>
-                Follow the path and reach easily
-            </p>
-
+            <p>Follow the path and reach easily</p>
         </div>
-
 
         <div class="phone">
-
             <div class="phone-screen">
-
                 <div class="phone-map-line"></div>
 
                 <div class="phone-start">
@@ -440,9 +326,7 @@
                 <div class="phone-destination">
                     <i class="fa-solid fa-location-dot"></i>
                 </div>
-
             </div>
-
         </div>
 
     </div>
@@ -451,24 +335,15 @@
 
 
 <script>
-
 /* =========================================================
    POPULAR SEARCH BUTTONS
 ========================================================= */
 
-document.querySelectorAll(".popular-searches button")
-    .forEach(button => {
-
-        button.addEventListener("click", () => {
-
-            alert(
-                "Selected location: " +
-                button.textContent.trim()
-            );
-
-        });
-
+document.querySelectorAll(".popular-searches button").forEach(button => {
+    button.addEventListener("click", () => {
+        alert("Selected location: " + button.textContent.trim());
     });
+});
 
 
 /* =========================================================
@@ -480,60 +355,32 @@ document.addEventListener("DOMContentLoaded", function () {
     const container = document.querySelector(".building-image");
     const image = container ? container.querySelector("img") : null;
 
-
-    /* Check whether elements exist */
-
     if (!container || !image) {
-
         console.log("Parallax image not found");
-
         return;
     }
-
-
-    /* Mouse movement */
 
     container.addEventListener("pointermove", function (event) {
 
         const rect = container.getBoundingClientRect();
 
-
-        /* Mouse position inside container */
-
-        const x =
-            (event.clientX - rect.left) / rect.width;
-
-        const y =
-            (event.clientY - rect.top) / rect.height;
-
-
-        /* Calculate movement */
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
 
         const moveX = (x - 0.5) * 16;
         const moveY = (y - 0.5) * 10;
 
-
-        /* Move image */
-
         image.style.transform =
             `translate3d(${moveX}px, ${moveY}px, 0) scale(1.03)`;
-
     });
-
-
-    /* Reset image when mouse leaves */
 
     container.addEventListener("pointerleave", function () {
 
         image.style.transform =
             "translate3d(0, 0, 0) scale(1.03)";
-
     });
 
 });
-
-
-</script>
 </script>
 
 </body>
