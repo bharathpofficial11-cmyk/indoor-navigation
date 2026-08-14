@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navigation | IndoorNavigation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="navigation.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="home.html" class="brand">
+        <div class="brand-logo">
+            <i class="fa-solid fa-location-dot"></i>
+        </div>
+        <div class="brand-text">
+            <h2>IndoorNavigation</h2>
+            <span>Kongu Engineering College</span>
+        </div>
+    </a>
+
+    <nav class="nav-links">
+        <a href="home.html" class="nav-link">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+
+        <a href="navigation.html" class="nav-link active">
+            <i class="fa-regular fa-paper-plane"></i>
+            <span>Navigation</span>
+        </a>
+
+        <a href="explore.html" class="nav-link">
+            <i class="fa-regular fa-map"></i>
+            <span>Explore Maps</span>
+        </a>
+
+        <a href="#" class="nav-link">
+            <i class="fa-regular fa-star"></i>
+            <span>Favourites</span>
+        </a>
+
+        <a href="coordinate-mapper.html" class="nav-link" title="Open Map Coordinate Pin Placer">
+            <i class="fa-solid fa-crosshairs"></i>
+            <span>Coordinate Mapper</span>
+        </a>
+
+        <a href="about.html" class="nav-link">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>About</span>
+        </a>
+
+        <a href="help.html" class="nav-link">
+            <i class="fa-regular fa-circle-question"></i>
+            <span>Help</span>
+        </a>
+    </nav>
+</header>
+
+<main class="navigation-page">
+
+    <!-- =====================================================
+         PAGE HEADING
+    ====================================================== -->
+    <section class="navigation-header">
+        <div class="navigation-title">
+            <div class="navigation-icon">
+                <i class="fa-solid fa-route"></i>
+            </div>
+            <div style="flex: 1;">
+                <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+                    <h1>Start Navigation</h1>
+                    <div id="backendStatusBadge" class="backend-status-badge" style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd;">
+                        <span class="status-dot" style="width: 8px; height: 8px; border-radius: 50%; background: #0284c7; display: inline-block;"></span>
+                        <span id="backendStatusText">Checking Spring Boot backend...</span>
+                    </div>
+                </div>
+                <p>
+                    Find the shortest route between locations inside Kongu Engineering College IT Park.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         NAVIGATION CONTROLS
+    ====================================================== -->
+    <section class="navigation-controls">
+
+        <!-- START LOCATION -->
+        <div class="location-input">
+            <label for="startLocation">
+                <i class="fa-solid fa-location-dot"></i>
+                Starting Location
+            </label>
+
+            <select id="startLocation">
+                <option value="">Select starting location</option>
+
+                <!-- GROUND FLOOR -->
+                <optgroup label="Ground Floor">
+                    <option value="Entrance">Entrance (Main)</option>
+                    <option value="Lecture Hall ITP-001">Lecture Hall ITP-001</option>
+                    <option value="Innovation Hub ITP-002">Innovation Hub ITP-002</option>
+                    <option value="Mini Conference Hall ITP-003">Mini Conference Hall ITP-003</option>
+                    <option value="Lecture Hall ITP-004">Lecture Hall ITP-004</option>
+                    <option value="Faculty Room ITP-005">Faculty Room ITP-005</option>
+                    <option value="Lecture Hall ITP-006">Lecture Hall ITP-006</option>
+                    <option value="Lecture Hall ITP-007">Lecture Hall ITP-007</option>
+                    <option value="Ladies Rest Room ITP-008">Ladies Rest Room ITP-008</option>
+                    <option value="Lecture Hall ITP-009">Lecture Hall ITP-009</option>
+                    <option value="Lecture Hall ITP-010">Lecture Hall ITP-010</option>
+                    <option value="Lecture Hall ITP-011">Lecture Hall ITP-011</option>
+                    <option value="Lecture Hall ITP-012">Lecture Hall ITP-012</option>
+                    <option value="Faculty Room ITP-013">Faculty Room ITP-013</option>
+                    <option value="Gents Rest Room ITP-014">Gents Rest Room ITP-014</option>
+                    <option value="Faculty Room ITP-015">Faculty Room ITP-015</option>
+                    <option value="HoD Room(IT) ITP-016">HoD Room (IT) ITP-016</option>
+                    <option value="Faculty Room ITP-017">Faculty Room ITP-017</option>
+                    <option value="Faculty Room ITP-019">Faculty Room ITP-019</option>
+                    <option value="Faculty Room ITP-022">Faculty Room ITP-022</option>
+                    <option value="Stairs G to F(1)">Staircase C1 (Ground to First)</option>
+                    <option value="Stairs G to F(2)">Staircase C7 (Ground to First)</option>
+                    <option value="Stairs G to F(3)">Staircase C2 (Ground to First)</option>
+                </optgroup>
+
+                <!-- FIRST FLOOR -->
+                <optgroup label="First Floor">
+                    <option value="Lab Incharge ITP-F01">Lab Incharge ITP-F01</option>
+                    <option value="CC 08 ITP-F02">CC 08 ITP-F02</option>
+                    <option value="Library ITP-F03">Library ITP-F03</option>
+                    <option value="Lecture Hall ITP-F04">Lecture Hall ITP-F04</option>
+                    <option value="Faculty Room ITP-F05">Faculty Room ITP-F05</option>
+                    <option value="CC 06 IPT-F06">CC 06 ITP-F06</option>
+                    <option value="Lab Incharge ITP-F07">Lab Incharge ITP-F07</option>
+                    <option value="CC 05 IPT-F08">CC 05 ITP-F08</option>
+                    <option value="Ladies Rest Room ITP-F09">Ladies Rest Room ITP-F09</option>
+                    <option value="CC 04 IPT-F10">CC 04 ITP-F10</option>
+                    <option value="Lab Incharge ITP-F11">Lab Incharge ITP-F11</option>
+                    <option value="CC 03 IPT-F12">CC 03 ITP-F12</option>
+                    <option value="CC 02 IPT-F13">CC 02 ITP-F13</option>
+                    <option value="Lab Incharge ITP-F14">Lab Incharge ITP-F14</option>
+                    <option value="CC 01 IPT-F15">CC 01 ITP-F15</option>
+                    <option value="Gents Rest Room ITP-F16">Gents Rest Room ITP-F16</option>
+                    <option value="Faculty Room ITP-F17">Faculty Room ITP-F17</option>
+                    <option value="Lunch Hall ITP-F18">Lunch Hall ITP-F18</option>
+                    <option value="HoD Room(CSE) ITP-F19">HoD Room (CSE) ITP-F19</option>
+                    <option value="CC 07 ITP-F22">CC 07 ITP-F22</option>
+                    <option value="Stairs F to S(1)">Staircase C1 (First to Second)</option>
+                    <option value="Stairs F to S(2)">Staircase C7 (First to Second)</option>
+                    <option value="Stairs F to S(3)">Staircase C2 (First to Second)</option>
+                </optgroup>
+
+                <!-- SECOND FLOOR -->
+                <optgroup label="Second Floor">
+                    <option value="Faculty Room ITP-S01">Faculty Room ITP-S01</option>
+                    <option value="Lecture Hall ITP-S02">Lecture Hall ITP-S02</option>
+                    <option value="Lecture Hall ITP-S03">Lecture Hall ITP-S03</option>
+                    <option value="CC 16 ITP-S04">CC 16 ITP-S04</option>
+                    <option value="Lecture Hall ITP-S05">Lecture Hall ITP-S05</option>
+                    <option value="Faculty Room ITP-S06">Faculty Room ITP-S06</option>
+                    <option value="Faculty Room ITP-S07">Faculty Room ITP-S07</option>
+                    <option value="Faculty Room ITP-S08">Faculty Room ITP-S08</option>
+                    <option value="Lecture Hall ITP-S09">Lecture Hall ITP-S09</option>
+                    <option value="Lecture Hall ITP-S10">Lecture Hall ITP-S10</option>
+                    <option value="Ladies Rest Room ITP-S11">Ladies Rest Room ITP-S11</option>
+                    <option value="Lecture Hall ITP-S12">Lecture Hall ITP-S12</option>
+                    <option value="Lecture Hall ITP-S13">Lecture Hall ITP-S13</option>
+                    <option value="Lecture Hall ITP-S14">Lecture Hall ITP-S14</option>
+                    <option value="Lecture Hall ITP-S15">Lecture Hall ITP-S15</option>
+                    <option value="Faculty Room ITP-S16">Faculty Room ITP-S16</option>
+                    <option value="Gents Rest Room ITP-S17">Gents Rest Room ITP-S17</option>
+                    <option value="Faculty Room ITP-S18">Faculty Room ITP-S18</option>
+                    <option value="Faculty Room ITP-S19">Faculty Room ITP-S19</option>
+                    <option value="Lecture Hall ITP-S26">Lecture Hall ITP-S26</option>
+                </optgroup>
+            </select>
+        </div>
+
+        <!-- SWAP BUTTON -->
+        <div class="swap-button">
+            <button type="button" id="swapLocations" title="Swap locations" aria-label="Swap starting location and destination">
+                <i class="fa-solid fa-arrow-right-arrow-left"></i>
+            </button>
+        </div>
+
+        <!-- DESTINATION LOCATION -->
+        <div class="location-input">
+            <label for="destinationLocation">
+                <i class="fa-solid fa-flag-checkered"></i>
+                Destination
+            </label>
+
+            <select id="destinationLocation">
+                <option value="">Select destination</option>
+
+                <!-- GROUND FLOOR -->
+                <optgroup label="Ground Floor">
+                    <option value="Entrance">Entrance (Main)</option>
+                    <option value="Lecture Hall ITP-001">Lecture Hall ITP-001</option>
+                    <option value="Innovation Hub ITP-002">Innovation Hub ITP-002</option>
+                    <option value="Mini Conference Hall ITP-003">Mini Conference Hall ITP-003</option>
+                    <option value="Lecture Hall ITP-004">Lecture Hall ITP-004</option>
+                    <option value="Faculty Room ITP-005">Faculty Room ITP-005</option>
+                    <option value="Lecture Hall ITP-006">Lecture Hall ITP-006</option>
+                    <option value="Lecture Hall ITP-007">Lecture Hall ITP-007</option>
+                    <option value="Ladies Rest Room ITP-008">Ladies Rest Room ITP-008</option>
+                    <option value="Lecture Hall ITP-009">Lecture Hall ITP-009</option>
+                    <option value="Lecture Hall ITP-010">Lecture Hall ITP-010</option>
+                    <option value="Lecture Hall ITP-011">Lecture Hall ITP-011</option>
+                    <option value="Lecture Hall ITP-012">Lecture Hall ITP-012</option>
+                    <option value="Faculty Room ITP-013">Faculty Room ITP-013</option>
+                    <option value="Gents Rest Room ITP-014">Gents Rest Room ITP-014</option>
+                    <option value="Faculty Room ITP-015">Faculty Room ITP-015</option>
+                    <option value="HoD Room(IT) ITP-016">HoD Room (IT) ITP-016</option>
+                    <option value="Faculty Room ITP-017">Faculty Room ITP-017</option>
+                    <option value="Faculty Room ITP-019">Faculty Room ITP-019</option>
+                    <option value="Faculty Room ITP-022">Faculty Room ITP-022</option>
+                    <option value="Stairs G to F(1)">Staircase C1 (Ground to First)</option>
+                    <option value="Stairs G to F(2)">Staircase C7 (Ground to First)</option>
+                    <option value="Stairs G to F(3)">Staircase C2 (Ground to First)</option>
+                </optgroup>
+
+                <!-- FIRST FLOOR -->
+                <optgroup label="First Floor">
+                    <option value="Lab Incharge ITP-F01">Lab Incharge ITP-F01</option>
+                    <option value="CC 08 ITP-F02">CC 08 ITP-F02</option>
+                    <option value="Library ITP-F03">Library ITP-F03</option>
+                    <option value="Lecture Hall ITP-F04">Lecture Hall ITP-F04</option>
+                    <option value="Faculty Room ITP-F05">Faculty Room ITP-F05</option>
+                    <option value="CC 06 IPT-F06">CC 06 ITP-F06</option>
+                    <option value="Lab Incharge ITP-F07">Lab Incharge ITP-F07</option>
+                    <option value="CC 05 IPT-F08">CC 05 ITP-F08</option>
+                    <option value="Ladies Rest Room ITP-F09">Ladies Rest Room ITP-F09</option>
+                    <option value="CC 04 IPT-F10">CC 04 ITP-F10</option>
+                    <option value="Lab Incharge ITP-F11">Lab Incharge ITP-F11</option>
+                    <option value="CC 03 IPT-F12">CC 03 ITP-F12</option>
+                    <option value="CC 02 IPT-F13">CC 02 ITP-F13</option>
+                    <option value="Lab Incharge ITP-F14">Lab Incharge ITP-F14</option>
+                    <option value="CC 01 IPT-F15">CC 01 ITP-F15</option>
+                    <option value="Gents Rest Room ITP-F16">Gents Rest Room ITP-F16</option>
+                    <option value="Faculty Room ITP-F17">Faculty Room ITP-F17</option>
+                    <option value="Lunch Hall ITP-F18">Lunch Hall ITP-F18</option>
+                    <option value="HoD Room(CSE) ITP-F19">HoD Room (CSE) ITP-F19</option>
+                    <option value="CC 07 ITP-F22">CC 07 ITP-F22</option>
+                    <option value="Stairs F to S(1)">Staircase C1 (First to Second)</option>
+                    <option value="Stairs F to S(2)">Staircase C7 (First to Second)</option>
+                    <option value="Stairs F to S(3)">Staircase C2 (First to Second)</option>
+                </optgroup>
+
+                <!-- SECOND FLOOR -->
+                <optgroup label="Second Floor">
+                    <option value="Faculty Room ITP-S01">Faculty Room ITP-S01</option>
+                    <option value="Lecture Hall ITP-S02">Lecture Hall ITP-S02</option>
+                    <option value="Lecture Hall ITP-S03">Lecture Hall ITP-S03</option>
+                    <option value="CC 16 ITP-S04">CC 16 ITP-S04</option>
+                    <option value="Lecture Hall ITP-S05">Lecture Hall ITP-S05</option>
+                    <option value="Faculty Room ITP-S06">Faculty Room ITP-S06</option>
+                    <option value="Faculty Room ITP-S07">Faculty Room ITP-S07</option>
+                    <option value="Faculty Room ITP-S08">Faculty Room ITP-S08</option>
+                    <option value="Lecture Hall ITP-S09">Lecture Hall ITP-S09</option>
+                    <option value="Lecture Hall ITP-S10">Lecture Hall ITP-S10</option>
+                    <option value="Ladies Rest Room ITP-S11">Ladies Rest Room ITP-S11</option>
+                    <option value="Lecture Hall ITP-S12">Lecture Hall ITP-S12</option>
+                    <option value="Lecture Hall ITP-S13">Lecture Hall ITP-S13</option>
+                    <option value="Lecture Hall ITP-S14">Lecture Hall ITP-S14</option>
+                    <option value="Lecture Hall ITP-S15">Lecture Hall ITP-S15</option>
+                    <option value="Faculty Room ITP-S16">Faculty Room ITP-S16</option>
+                    <option value="Gents Rest Room ITP-S17">Gents Rest Room ITP-S17</option>
+                    <option value="Faculty Room ITP-S18">Faculty Room ITP-S18</option>
+                    <option value="Faculty Room ITP-S19">Faculty Room ITP-S19</option>
+                    <option value="Lecture Hall ITP-S26">Lecture Hall ITP-S26</option>
+                </optgroup>
+            </select>
+        </div>
+
+        <!-- START NAVIGATION BUTTON -->
+        <button class="start-navigation-btn" id="startNavigation" type="button" onclick="requestNavigation()">
+            <i class="fa-solid fa-location-arrow"></i>
+            Start Navigation
+        </button>
+    </section>
+
+    <!-- =====================================================
+         MAP SECTION
+    ====================================================== -->
+    <section class="navigation-map-section">
+        <div class="map-header">
+            <div>
+                <h2>
+                    <i class="fa-regular fa-map"></i>
+                    Route Map
+                </h2>
+                <p id="routeStatus">
+                    Select a starting point and destination to begin.
+                </p>
+            </div>
+
+            <div class="floor-selector">
+                <button class="floor-btn active" data-floor="ground" type="button">
+                    Ground Floor
+                </button>
+                <button class="floor-btn" data-floor="first" type="button">
+                    First Floor
+                </button>
+                <button class="floor-btn" data-floor="second" type="button">
+                    Second Floor
+                </button>
+                <button class="calibrate-toggle-btn" id="calibrateToggle" type="button" title="Interactive Coordinate Editor">
+                    <i class="fa-solid fa-crosshairs"></i>
+                    <span>Calibrate Coordinates</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- CALIBRATION TOOLBAR (Toggleable) -->
+        <div class="calibration-toolbar" id="calibrationToolbar" style="display: none;">
+            <div class="cal-group">
+                <label for="calRoomSelect"><i class="fa-solid fa-layer-group"></i> Target Room:</label>
+                <select id="calRoomSelect"></select>
+            </div>
+
+            <div class="cal-group">
+                <label><i class="fa-solid fa-location-crosshairs"></i> Mode:</label>
+                <div class="cal-mode-radios">
+                    <label><input type="radio" name="calMode" value="center" checked> Room Center (X, Y)</label>
+                    <label><input type="radio" name="calMode" value="access"> Doorway Access (X, Y)</label>
+                </div>
+            </div>
+
+            <div class="cal-group cal-info">
+                <span>Cursor: <b id="calCursorCoords">X: —, Y: —</b></span>
+                <span>Selected: <b id="calSelectedCoords">X: —, Y: —</b></span>
+            </div>
+
+            <div class="cal-actions">
+                <button type="button" class="cal-btn cal-btn-copy" id="calCopyBtn">
+                    <i class="fa-regular fa-copy"></i> Copy Coordinates Code
+                </button>
+                <button type="button" class="cal-btn cal-btn-reset" id="calResetBtn">
+                    <i class="fa-solid fa-rotate-left"></i> Reset
+                </button>
+            </div>
+        </div>
+
+        <div class="map-viewer">
+            <div class="map-canvas" id="mapCanvas">
+                <img id="navigationMap" src="GroundFloor.jpg" alt="Ground Floor Map">
+                <svg id="routeLayer" class="route-layer" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+                    <!-- Dynamic route paths and map node blocks rendered by navigation.js -->
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         ROUTE INFORMATION
+    ====================================================== -->
+    <section class="route-information">
+        <div class="route-info-card">
+            <div class="route-info-icon">
+                <i class="fa-solid fa-route"></i>
+            </div>
+            <div>
+                <span>Route</span>
+                <strong id="routeText">No route selected</strong>
+            </div>
+        </div>
+
+        <div class="route-info-card">
+            <div class="route-info-icon">
+                <i class="fa-regular fa-clock"></i>
+            </div>
+            <div>
+                <span>Estimated Distance</span>
+                <strong id="distanceText">—</strong>
+            </div>
+        </div>
+
+        <div class="route-info-card">
+            <div class="route-info-icon">
+                <i class="fa-solid fa-stairs"></i>
+            </div>
+            <div>
+                <span>Floor Changes</span>
+                <strong id="floorChangeText">—</strong>
+            </div>
+        </div>
+
+        <div class="route-info-card directions-card">
+            <div class="route-info-icon">
+                <i class="fa-solid fa-person-walking"></i>
+            </div>
+            <div>
+                <span>Directions</span>
+                <div id="directionsText">
+                    Select a route to see navigation directions.
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+    <script src="navigation.js?v=4.0.0"></script>
+
+</body>
+</html>

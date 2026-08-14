@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Map Coordinate Mapper - Indoor Navigation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: #0f1c24;
+            color: #e5edf0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Top Header */
+        header {
+            background: #182833;
+            border-bottom: 1px solid #274052;
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-title i {
+            font-size: 22px;
+            color: #00d2d3;
+        }
+
+        .header-title h1 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            background: #243846;
+            color: #c0d3de;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .nav-link:hover {
+            background: #00d2d3;
+            color: #0f1c24;
+        }
+
+        /* Main Workspace Layout */
+        .workspace {
+            display: grid;
+            grid-template-columns: 360px 1fr;
+            flex: 1;
+            height: calc(100vh - 65px);
+            overflow: hidden;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: #14222c;
+            border-right: 1px solid #274052;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .sidebar-section {
+            padding: 14px 16px;
+            border-bottom: 1px solid #223746;
+        }
+
+        .sidebar-section h3 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #8da4b4;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .floor-tabs {
+            display: flex;
+            gap: 6px;
+        }
+
+        .floor-tab {
+            flex: 1;
+            padding: 8px 10px;
+            background: #203340;
+            border: 1px solid #2d4557;
+            border-radius: 6px;
+            color: #c2d6e2;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        .floor-tab:hover {
+            border-color: #00d2d3;
+            color: #00d2d3;
+        }
+
+        .floor-tab.active {
+            background: #00d2d3;
+            color: #0f1c24;
+            border-color: #00d2d3;
+        }
+
+        .mode-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            margin-top: 10px;
+        }
+
+        .mode-btn {
+            padding: 8px;
+            background: #203340;
+            border: 1px solid #2d4557;
+            border-radius: 6px;
+            color: #c2d6e2;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .mode-btn.active {
+            background: #ff9f43;
+            color: #0f1c24;
+            border-color: #ff9f43;
+        }
+
+        .instructions-box {
+            margin-top: 10px;
+            padding: 8px 12px;
+            background: rgba(0, 210, 211, 0.08);
+            border: 1px solid rgba(0, 210, 211, 0.2);
+            border-radius: 6px;
+            font-size: 11px;
+            color: #b0d9e2;
+            line-height: 1.4;
+        }
+
+        /* Room List */
+        .room-list-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px 14px;
+        }
+
+        .room-list-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 9px 12px;
+            margin-bottom: 6px;
+            background: #1b2d3b;
+            border: 1px solid #283e50;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .room-list-item:hover {
+            background: #253d4f;
+            border-color: #00d2d3;
+        }
+
+        .room-list-item.selected {
+            background: rgba(0, 210, 211, 0.15);
+            border-color: #00d2d3;
+            box-shadow: 0 0 10px rgba(0, 210, 211, 0.2);
+        }
+
+        .room-item-name {
+            font-size: 12px;
+            font-weight: 600;
+            color: #e2edf2;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 180px;
+        }
+
+        .room-item-coords {
+            font-size: 11px;
+            font-family: monospace;
+            color: #8da4b4;
+            background: #111d25;
+            padding: 3px 6px;
+            border-radius: 4px;
+        }
+
+        .room-list-item.selected .room-item-coords {
+            color: #00d2d3;
+            font-weight: 700;
+        }
+
+        /* Action Buttons */
+        .sidebar-actions {
+            padding: 14px 16px;
+            border-top: 1px solid #223746;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            background: #101c24;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-apply {
+            background: #00d2d3;
+            color: #0f1c24;
+        }
+
+        .btn-apply:hover {
+            background: #00b4b5;
+        }
+
+        .btn-copy {
+            background: #10ac84;
+            color: #ffffff;
+        }
+
+        .btn-copy:hover {
+            background: #0d8d6c;
+        }
+
+        .btn-reset {
+            background: #ee5253;
+            color: #ffffff;
+        }
+
+        .btn-reset:hover {
+            background: #d63031;
+        }
+
+        /* Map Canvas Area */
+        .map-viewport {
+            position: relative;
+            background: #0a1319;
+            overflow: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .canvas-wrapper {
+            position: relative;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+            border: 2px solid #243c4e;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #ffffff;
+            cursor: crosshair;
+        }
+
+        .canvas-wrapper img {
+            display: block;
+            width: 100%;
+            max-width: 1000px;
+            height: auto;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        .canvas-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        /* Map Interactive Pins */
+        .map-pin {
+            pointer-events: all;
+            cursor: grab;
+        }
+
+        .map-pin:active {
+            cursor: grabbing;
+        }
+
+        .map-pin rect {
+            fill: #14222c;
+            stroke: #00d2d3;
+            stroke-width: 2px;
+            rx: 4px;
+        }
+
+        .map-pin text {
+            fill: #ffffff;
+            font-size: 11px;
+            font-weight: 700;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            text-anchor: middle;
+            dominant-baseline: central;
+        }
+
+        .map-pin.selected rect {
+            fill: #ff9f43;
+            stroke: #ffffff;
+            stroke-width: 3px;
+            filter: drop-shadow(0 0 8px #ff9f43);
+        }
+
+        .map-pin.selected text {
+            fill: #0f1c24;
+        }
+
+        /* Access Point Handle (Orange Dot) */
+        .access-hitarea {
+            fill: transparent;
+            cursor: grab;
+            pointer-events: all;
+        }
+
+        .access-hitarea:active {
+            cursor: grabbing;
+        }
+
+        .access-point {
+            fill: #e65100;
+            stroke: #ffffff;
+            stroke-width: 2.5px;
+            pointer-events: none;
+            transition: r 0.15s ease;
+        }
+
+        .access-hitarea:hover + .access-point,
+        .access-hitarea:active + .access-point {
+            fill: #ff5722;
+            stroke: #ffd54f;
+            r: 7px;
+        }
+
+        .access-line {
+            stroke: #ff9f43;
+            stroke-dasharray: 4 3;
+            stroke-width: 2px;
+            pointer-events: none;
+        }
+
+        /* Live HUD Overlay */
+        .hud-overlay {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: rgba(20, 34, 44, 0.94);
+            backdrop-filter: blur(8px);
+            border: 1px solid #274052;
+            padding: 12px 18px;
+            border-radius: 8px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            font-size: 13px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+            z-index: 100;
+        }
+
+        .hud-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hud-item span {
+            color: #8da4b4;
+        }
+
+        .hud-item b {
+            color: #00d2d3;
+            font-family: monospace;
+            font-size: 14px;
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #10ac84;
+            color: #ffffff;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+            transform: translateY(-50px);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+            z-index: 999;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP HEADER -->
+    <header>
+        <div class="header-title">
+            <i class="fa-solid fa-map-location-dot"></i>
+            <h1>Map Coordinate Mapper & Point Mover</h1>
+        </div>
+
+        <div class="nav-links">
+            <a href="navigation.html" class="nav-link">
+                <i class="fa-solid fa-route"></i> Back to Navigation
+            </a>
+            <a href="home.html" class="nav-link">
+                <i class="fa-solid fa-house"></i> Home
+            </a>
+        </div>
+    </header>
+
+    <!-- WORKSPACE -->
+    <div class="workspace">
+        
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <!-- FLOOR SELECTION -->
+            <div class="sidebar-section">
+                <h3><i class="fa-solid fa-layer-group"></i> 1. Select Floor</h3>
+                <div class="floor-tabs">
+                    <button type="button" class="floor-tab active" data-floor="ground">Ground</button>
+                    <button type="button" class="floor-tab" data-floor="first">First</button>
+                    <button type="button" class="floor-tab" data-floor="second">Second</button>
+                </div>
+
+                <div class="mode-selector">
+                    <button type="button" class="mode-btn active" id="modeCenter">
+                        <i class="fa-solid fa-location-dot"></i> Room Center
+                    </button>
+                    <button type="button" class="mode-btn" id="modeAccess">
+                        <i class="fa-solid fa-door-open"></i> Doorway Point
+                    </button>
+                </div>
+
+                <div class="instructions-box">
+                    💡 <b>How to move points:</b><br>
+                    • <b>Drag Room Badge:</b> Moves room center.<br>
+                    • <b>Drag Orange Dot:</b> Moves doorway hallway point.<br>
+                    • <b>Or Click anywhere on map:</b> Instantly places active point.
+                </div>
+            </div>
+
+            <!-- ROOM LIST -->
+            <div class="room-list-container" id="roomListContainer">
+                <!-- Injected via JavaScript -->
+            </div>
+
+            <!-- ACTION BUTTONS -->
+            <div class="sidebar-actions">
+                <button type="button" class="btn-action btn-apply" id="applyToNavBtn">
+                    <i class="fa-solid fa-check-double"></i> Save to Live Navigation
+                </button>
+                <button type="button" class="btn-action btn-copy" id="copyCodeBtn">
+                    <i class="fa-regular fa-copy"></i> Copy Coordinates Code
+                </button>
+                <button type="button" class="btn-action btn-reset" id="resetBtn">
+                    <i class="fa-solid fa-rotate-left"></i> Reset Defaults
+                </button>
+            </div>
+        </aside>
+
+        <!-- MAP VIEWPORT -->
+        <main class="map-viewport">
+            <div class="canvas-wrapper" id="canvasWrapper">
+                <img id="floorImage" src="GroundFloor.jpg" alt="Floor Map">
+                <svg id="svgLayer" class="canvas-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg>
+            </div>
+        </main>
+
+    </div>
+
+    <!-- LIVE HUD -->
+    <div class="hud-overlay">
+        <div class="hud-item">
+            <span>Cursor:</span>
+            <b id="cursorHud">X: —, Y: —</b>
+        </div>
+        <div class="hud-item">
+            <span>Selected Room:</span>
+            <b id="selectedRoomHud">—</b>
+        </div>
+        <div class="hud-item">
+            <span>Position:</span>
+            <b id="roomCoordsHud">X: —, Y: —</b>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div class="toast" id="toast">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toastMessage">Coordinates saved successfully!</span>
+    </div>
+
+    <script>
+        // =========================================================
+        // MAP COORDINATE MAPPER JAVASCRIPT
+        // =========================================================
+
+        const floorImages = {
+            ground: "GroundFloor.jpg",
+            first: "FirstFloor.jpg",
+            second: "SecondFloor.jpg"
+        };
+
+        const blueprintRoomLabels = {
+            // GROUND FLOOR
+            "Lecture Hall ITP-001": "ITP 001",
+            "Innovation Hub ITP-002": "ITP 002",
+            "Mini Conference Hall ITP-003": "ITP 003",
+            "Lecture Hall ITP-004": "ITP 004",
+            "Faculty Room ITP-005": "ITP 005",
+            "Faculty Rooom ITP-005": "ITP 005",
+            "Lecture Hall ITP-006": "ITP 006",
+            "Lecture Hall ITP-007": "ITP 007",
+            "Ladies Rest Room ITP-008": "ITP 008B",
+            "Ladies Rest Room-008": "ITP 008B",
+            "Lecture Hall ITP-009": "ITP 009",
+            "Lecture Hall ITP-010": "ITP 010",
+            "Lecture Hall ITP-011": "ITP 011",
+            "Lecture Hall ITP-012": "ITP 012",
+            "Faculty Room ITP-013": "ITP 013",
+            "Faculty Rooom ITP-013": "ITP 013",
+            "Gents Rest Room ITP-014": "ITP 014",
+            "Faculty Room ITP-015": "ITP 015",
+            "Faculty Rooom ITP-015": "ITP 015",
+            "HoD Room(IT) ITP-016": "ITP 016 (HOD)",
+            "Faculty Room ITP-017": "ITP 017",
+            "Faculty Rooom ITP-017": "ITP 017",
+            "ITP 018 Training Cell": "ITP 018",
+            "Faculty Room ITP-019": "ITP 019",
+            "Faculty Rooom ITP-019": "ITP 019",
+            "Faculty Room ITP-022": "ITP 022",
+            "Faculty Rooom ITP-022": "ITP 022",
+            "Entrance": "ENTRANCE",
+            "Student Amenity Centre": "AMENITY",
+            "Stairs G to F(1)": "STAIR 1",
+            "Stairs G to F(2)": "STAIR 2",
+            "Stairs G to F(3)": "STAIR 3",
+
+            // FIRST FLOOR (Blueprint room numbers ITP 101 to ITP 124)
+            "Lab Incharge ITP-F01": "ITP 101 (CC8)",
+            "CC 08 ITP-F02": "ITP 102 (CC8)",
+            "Library ITP-F03": "LIBRARY",
+            "Lecture Hall ITP-F04": "ITP 106",
+            "Faculty Room ITP-F05": "ITP 107",
+            "CC 06 IPT-F06": "ITP 108 (CC6)",
+            "CC 06 ITP-F06": "ITP 108 (CC6)",
+            "Lab Incharge ITP-F07": "ITP 110 (CC5)",
+            "CC 05 IPT-F08": "ITP 110 (CC5)",
+            "CC 05 ITP-F08": "ITP 110 (CC5)",
+            "Ladies Rest Room ITP-F09": "ITP 111 (TOILET)",
+            "CC 04 IPT-F10": "ITP 112 (CC4)",
+            "CC 04 ITP-F10": "ITP 112 (CC4)",
+            "Lab Incharge ITP-F11": "LAB INCHARGE",
+            "CC 03 IPT-F12": "ITP 114 (CC3)",
+            "CC 03 ITP-F12": "ITP 114 (CC3)",
+            "CC 02 IPT-F13": "ITP 115 (CC2)",
+            "CC 02 ITP-F13": "ITP 115 (CC2)",
+            "Lab Incharge ITP-F14": "LAB INCHARGE",
+            "CC 01 IPT-F15": "ITP 117 (CC1)",
+            "CC 01 ITP-F15": "ITP 117 (CC1)",
+            "Gents Rest Room ITP-F16": "ITP 118 (TOILET)",
+            "Faculty Room ITP-F17": "ITP 119",
+            "Lunch Hall ITP-F18": "ITP 120 (COMMON)",
+            "HoD Room(CSE) ITP-F19": "ITP 121 (HOD)",
+            "CC 07 ITP-F22": "ITP 001 (CC7)",
+            "ITP 123 Multimedia Lab": "ITP 123 (LAB)",
+            "ITP 124 Multimedia Lab": "ITP 124 (LAB)",
+            "Stairs F to S(1)": "STAIR 1",
+            "Stairs F to S(2)": "STAIR 2",
+            "Stairs F to S(3)": "STAIR 3",
+
+            // SECOND FLOOR (Blueprint room numbers ITP 201 to ITP 226)
+            "Faculty Room ITP-S01": "ITP 201",
+            "Lecture Hall ITP-S02": "ITP 202",
+            "Lecture Hall ITP-S03": "ITP 203",
+            "CC 16 ITP-S04": "ITP 204 (CC16)",
+            "Lecture Hall ITP-S05": "ITP 205",
+            "Faculty Room ITP-S06": "ITP 206",
+            "Faculty Room ITP-S07": "ITP 207",
+            "Faculty Room ITP-S08": "ITP 208",
+            "Lecture Hall ITP-S09": "ITP 209",
+            "Lecture Hall ITP-S10": "ITP 210",
+            "Ladies Rest Room ITP-S11": "ITP 211 (TOILET)",
+            "Lecture Hall ITP-S12": "ITP 212",
+            "Lecture Hall ITP-S13": "ITP 214",
+            "Lecture Hall ITP-S14": "ITP 215",
+            "Lecture Hall ITP-S15": "ITP 217",
+            "Faculty Room ITP-S16": "ITP 219",
+            "Gents Rest Room ITP-S17": "ITP 218 (TOILET)",
+            "Faculty Room ITP-S18": "ITP 221",
+            "Faculty Room ITP-S19": "ITP 224",
+            "ITP 221 Class Room (PG)": "ITP 221 (PG)",
+            "Lecture Hall ITP-S26": "ITP 226"
+        };
+
+        const defaultCoordinates = {
+            // GROUND FLOOR
+            "Ladies Rest Room ITP-008": { floor: "ground", x: 175, y: 240, access: { x: 275, y: 290 } },
+            "Lecture Hall ITP-009": { floor: "ground", x: 370, y: 150, access: { x: 275, y: 290 } },
+            "Lecture Hall ITP-010": { floor: "ground", x: 690, y: 170, access: { x: 690, y: 290 } },
+            "Lecture Hall ITP-011": { floor: "ground", x: 820, y: 170, access: { x: 820, y: 290 } },
+            "Lecture Hall ITP-012": { floor: "ground", x: 950, y: 170, access: { x: 950, y: 290 } },
+            "Faculty Room ITP-013": { floor: "ground", x: 970, y: 170, access: { x: 970, y: 290 } },
+            "Gents Rest Room ITP-014": { floor: "ground", x: 950, y: 130, access: { x: 950, y: 290 } },
+            "Stairs G to F(2)": { floor: "ground", x: 560, y: 370, access: { x: 365, y: 290 } },
+            "Stairs G to F(3)": { floor: "ground", x: 760, y: 370, access: { x: 600, y: 290 } },
+            "Faculty Room ITP-022": { floor: "ground", x: 820, y: 280, access: { x: 820, y: 290 } },
+            "Lecture Hall ITP-007": { floor: "ground", x: 240, y: 365, access: { x: 365, y: 365 } },
+            "Faculty Room ITP-015": { floor: "ground", x: 910, y: 390, access: { x: 600, y: 390 } },
+            "ITP 018 Training Cell": { floor: "ground", x: 910, y: 580, access: { x: 910, y: 860 } },
+            "Lecture Hall ITP-006": { floor: "ground", x: 310, y: 740, access: { x: 365, y: 740 } },
+            "Faculty Room ITP-019": { floor: "ground", x: 580, y: 790, access: { x: 580, y: 860 } },
+            "Faculty Room ITP-017": { floor: "ground", x: 780, y: 790, access: { x: 780, y: 860 } },
+            "HoD Room(IT) ITP-016": { floor: "ground", x: 910, y: 690, access: { x: 600, y: 690 } },
+            "Stairs G to F(1)": { floor: "ground", x: 910, y: 810, access: { x: 910, y: 860 } },
+            "Faculty Room ITP-005": { floor: "ground", x: 140, y: 970, access: { x: 140, y: 860 } },
+            "Lecture Hall ITP-004": { floor: "ground", x: 350, y: 970, access: { x: 350, y: 860 } },
+            "Mini Conference Hall ITP-003": { floor: "ground", x: 600, y: 970, access: { x: 600, y: 860 } },
+            "Entrance": { floor: "ground", x: 910, y: 930, access: { x: 910, y: 860 } },
+            "Innovation Hub ITP-002": { floor: "ground", x: 750, y: 970, access: { x: 750, y: 860 } },
+            "Lecture Hall ITP-001": { floor: "ground", x: 860, y: 970, access: { x: 860, y: 860 } },
+            "Student Amenity Centre": { floor: "ground", x: 960, y: 970, access: { x: 960, y: 860 } },
+
+            // FIRST FLOOR
+            "Ladies Rest Room ITP-F09": { floor: "first", x: 175, y: 240, access: { x: 275, y: 290 } },
+            "CC 05 IPT-F08": { floor: "first", x: 370, y: 150, access: { x: 275, y: 290 } },
+            "CC 04 IPT-F10": { floor: "first", x: 690, y: 170, access: { x: 690, y: 290 } },
+            "CC 03 IPT-F12": { floor: "first", x: 820, y: 170, access: { x: 820, y: 290 } },
+            "CC 02 IPT-F13": { floor: "first", x: 950, y: 170, access: { x: 950, y: 290 } },
+            "CC 01 IPT-F15": { floor: "first", x: 970, y: 170, access: { x: 970, y: 290 } },
+            "Gents Rest Room ITP-F16": { floor: "first", x: 950, y: 130, access: { x: 950, y: 290 } },
+            "Stairs F to S(2)": { floor: "first", x: 560, y: 370, access: { x: 365, y: 290 } },
+            "Stairs F to S(3)": { floor: "first", x: 760, y: 370, access: { x: 600, y: 290 } },
+            "ITP 124 Multimedia Lab": { floor: "first", x: 820, y: 280, access: { x: 820, y: 290 } },
+            "Lab Incharge ITP-F07": { floor: "first", x: 240, y: 365, access: { x: 365, y: 365 } },
+            "Faculty Room ITP-F17": { floor: "first", x: 910, y: 390, access: { x: 600, y: 390 } },
+            "ITP 123 Multimedia Lab": { floor: "first", x: 910, y: 580, access: { x: 910, y: 860 } },
+            "CC 06 IPT-F06": { floor: "first", x: 310, y: 740, access: { x: 365, y: 740 } },
+            "Lab Incharge ITP-F11": { floor: "first", x: 580, y: 790, access: { x: 580, y: 860 } },
+            "Lab Incharge ITP-F14": { floor: "first", x: 780, y: 790, access: { x: 780, y: 860 } },
+            "Lunch Hall ITP-F18": { floor: "first", x: 910, y: 580, access: { x: 600, y: 580 } },
+            "HoD Room(CSE) ITP-F19": { floor: "first", x: 910, y: 690, access: { x: 600, y: 690 } },
+            "Stairs F to S(1)": { floor: "first", x: 910, y: 810, access: { x: 910, y: 860 } },
+            "Faculty Room ITP-F05": { floor: "first", x: 140, y: 970, access: { x: 140, y: 860 } },
+            "Lecture Hall ITP-F04": { floor: "first", x: 350, y: 970, access: { x: 350, y: 860 } },
+            "Library ITP-F03": { floor: "first", x: 600, y: 970, access: { x: 600, y: 860 } },
+            "CC 08 ITP-F02": { floor: "first", x: 750, y: 970, access: { x: 750, y: 860 } },
+            "Lab Incharge ITP-F01": { floor: "first", x: 860, y: 970, access: { x: 860, y: 860 } },
+            "CC 07 ITP-F22": { floor: "first", x: 960, y: 970, access: { x: 960, y: 860 } },
+
+            // SECOND FLOOR
+            "Ladies Rest Room ITP-S11": { floor: "second", x: 175, y: 240, access: { x: 275, y: 290 } },
+            "Lecture Hall ITP-S09": { floor: "second", x: 370, y: 150, access: { x: 275, y: 290 } },
+            "Lecture Hall ITP-S10": { floor: "second", x: 690, y: 170, access: { x: 690, y: 290 } },
+            "Lecture Hall ITP-S12": { floor: "second", x: 820, y: 170, access: { x: 820, y: 290 } },
+            "Lecture Hall ITP-S13": { floor: "second", x: 950, y: 170, access: { x: 950, y: 290 } },
+            "Lecture Hall ITP-S14": { floor: "second", x: 970, y: 170, access: { x: 970, y: 290 } },
+            "Lecture Hall ITP-S15": { floor: "second", x: 950, y: 130, access: { x: 950, y: 290 } },
+            "Lecture Hall ITP-S26": { floor: "second", x: 240, y: 365, access: { x: 365, y: 365 } },
+            "Faculty Room ITP-S08": { floor: "second", x: 310, y: 740, access: { x: 365, y: 740 } },
+            "Faculty Room ITP-S16": { floor: "second", x: 910, y: 390, access: { x: 600, y: 390 } },
+            "Gents Rest Room ITP-S17": { floor: "second", x: 950, y: 130, access: { x: 950, y: 290 } },
+            "ITP 221 Class Room (PG)": { floor: "second", x: 910, y: 580, access: { x: 910, y: 860 } },
+            "Faculty Room ITP-S19": { floor: "second", x: 910, y: 690, access: { x: 600, y: 690 } },
+            "Faculty Room ITP-S18": { floor: "second", x: 910, y: 580, access: { x: 600, y: 580 } },
+            "CC 16 ITP-S04": { floor: "second", x: 910, y: 970, access: { x: 910, y: 860 } },
+            "Lecture Hall ITP-S05": { floor: "second", x: 600, y: 970, access: { x: 600, y: 860 } },
+            "Faculty Room ITP-S06": { floor: "second", x: 350, y: 970, access: { x: 350, y: 860 } },
+            "Faculty Room ITP-S07": { floor: "second", x: 140, y: 970, access: { x: 140, y: 860 } },
+            "Lecture Hall ITP-S03": { floor: "second", x: 750, y: 970, access: { x: 750, y: 860 } },
+            "Lecture Hall ITP-S02": { floor: "second", x: 860, y: 970, access: { x: 860, y: 860 } },
+            "Faculty Room ITP-S01": { floor: "second", x: 960, y: 970, access: { x: 960, y: 860 } }
+        };
+
+        let currentCoordinates = {};
+        try {
+            const saved = localStorage.getItem("customIndoorCoordinates");
+            currentCoordinates = saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(defaultCoordinates));
+        } catch (e) {
+            currentCoordinates = JSON.parse(JSON.stringify(defaultCoordinates));
+        }
+
+        let activeFloor = "ground";
+        let activeMode = "center";
+        let selectedRoom = "Entrance";
+
+        // Dragging State
+        let isDraggingCenter = false;
+        let isDraggingAccess = false;
+        let activeDraggedRoom = null;
+
+        // Elements
+        const floorImage = document.getElementById("floorImage");
+        const svgLayer = document.getElementById("svgLayer");
+        const canvasWrapper = document.getElementById("canvasWrapper");
+        const roomListContainer = document.getElementById("roomListContainer");
+        const floorTabs = document.querySelectorAll(".floor-tab");
+        const modeCenterBtn = document.getElementById("modeCenter");
+        const modeAccessBtn = document.getElementById("modeAccess");
+        const cursorHud = document.getElementById("cursorHud");
+        const selectedRoomHud = document.getElementById("selectedRoomHud");
+        const roomCoordsHud = document.getElementById("roomCoordsHud");
+        const toast = document.getElementById("toast");
+        const toastMessage = document.getElementById("toastMessage");
+        const applyToNavBtn = document.getElementById("applyToNavBtn");
+        const copyCodeBtn = document.getElementById("copyCodeBtn");
+        const resetBtn = document.getElementById("resetBtn");
+
+        function showToast(msg) {
+            toastMessage.textContent = msg;
+            toast.classList.add("show");
+            setTimeout(() => toast.classList.remove("show"), 2500);
+        }
+
+        function getShortLabel(loc) {
+            if (!loc) return "";
+            if (blueprintRoomLabels[loc]) return blueprintRoomLabels[loc];
+            if (loc === "Entrance") return "ENTRANCE";
+            if (loc.includes("Stairs")) {
+                if (loc.includes("(1)")) return "STAIR 1";
+                if (loc.includes("(2)")) return "STAIR 2";
+                if (loc.includes("(3)")) return "STAIR 3";
+                return "STAIRS";
+            }
+            const match = loc.match(/I[TP]{2}[-\s]?([FS]?\d+[A-Z]?)/i);
+            if (match) return `ITP-${match[1].toUpperCase()}`;
+            const cc = loc.match(/(CC\s*\d+)/i);
+            if (cc) return cc[1];
+            return loc.length > 10 ? loc.slice(0, 9) + "…" : loc;
+        }
+
+        function renderSidebarList() {
+            roomListContainer.innerHTML = "";
+            const rooms = Object.keys(currentCoordinates).filter(loc => currentCoordinates[loc].floor === activeFloor);
+
+            rooms.forEach(room => {
+                const node = currentCoordinates[room];
+                const item = document.createElement("div");
+                item.className = "room-list-item" + (room === selectedRoom ? " selected" : "");
+                
+                const nameSpan = document.createElement("span");
+                nameSpan.className = "room-item-name";
+                nameSpan.textContent = `${room} [${getShortLabel(room)}]`;
+
+                const coordsSpan = document.createElement("span");
+                coordsSpan.className = "room-item-coords";
+                coordsSpan.textContent = `(${node.x}, ${node.y})`;
+
+                item.appendChild(nameSpan);
+                item.appendChild(coordsSpan);
+
+                item.addEventListener("click", () => {
+                    selectedRoom = room;
+                    renderSidebarList();
+                    renderPins();
+                    updateHud();
+                });
+
+                roomListContainer.appendChild(item);
+            });
+        }
+
+        function renderPins() {
+            svgLayer.innerHTML = "";
+            const rooms = Object.keys(currentCoordinates).filter(loc => currentCoordinates[loc].floor === activeFloor);
+
+            rooms.forEach(room => {
+                const node = currentCoordinates[room];
+                const isSelected = (room === selectedRoom);
+
+                const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
+                group.setAttribute("class", "map-pin" + (isSelected ? " selected" : ""));
+                group.setAttribute("transform", `translate(${node.x} ${node.y})`);
+
+                // Doorway access point (Orange Dot & Line)
+                if (node.access) {
+                    const dx = node.access.x - node.x;
+                    const dy = node.access.y - node.y;
+
+                    const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+                    line.setAttribute("x1", 0);
+                    line.setAttribute("y1", 0);
+                    line.setAttribute("x2", dx);
+                    line.setAttribute("y2", dy);
+                    line.setAttribute("class", "access-line");
+                    group.appendChild(line);
+
+                    // Transparent larger hit area for easy grabbing
+                    const hitArea = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                    hitArea.setAttribute("cx", dx);
+                    hitArea.setAttribute("cy", dy);
+                    hitArea.setAttribute("r", 15);
+                    hitArea.setAttribute("class", "access-hitarea");
+
+                    // Visible Orange Dot
+                    const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                    circle.setAttribute("cx", dx);
+                    circle.setAttribute("cy", dy);
+                    circle.setAttribute("r", 5.5);
+                    circle.setAttribute("class", "access-point");
+
+                    // Handle Direct Dragging of the Orange Access Dot!
+                    hitArea.addEventListener("mousedown", (e) => {
+                        e.stopPropagation();
+                        isDraggingAccess = true;
+                        activeDraggedRoom = room;
+                        selectedRoom = room;
+                        renderSidebarList();
+                        updateHud();
+                    });
+
+                    group.appendChild(hitArea);
+                    group.appendChild(circle);
+                }
+
+                // Room Center Badge with dynamic width
+                const labelText = getShortLabel(room);
+                const rectWidth = Math.max(54, labelText.length * 7.2 + 14);
+                const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+                rect.setAttribute("x", -rectWidth / 2);
+                rect.setAttribute("y", -11);
+                rect.setAttribute("width", rectWidth);
+                rect.setAttribute("height", 22);
+                group.appendChild(rect);
+
+                const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                text.setAttribute("x", 0);
+                text.setAttribute("y", 0);
+                text.textContent = labelText;
+                group.appendChild(text);
+
+                // Handle Dragging of Room Center
+                rect.addEventListener("mousedown", (e) => {
+                    e.stopPropagation();
+                    isDraggingCenter = true;
+                    activeDraggedRoom = room;
+                    selectedRoom = room;
+                    renderSidebarList();
+                    updateHud();
+                });
+
+                text.addEventListener("mousedown", (e) => {
+                    e.stopPropagation();
+                    isDraggingCenter = true;
+                    activeDraggedRoom = room;
+                    selectedRoom = room;
+                    renderSidebarList();
+                    updateHud();
+                });
+
+                group.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    selectedRoom = room;
+                    renderSidebarList();
+                    renderPins();
+                    updateHud();
+                });
+
+                svgLayer.appendChild(group);
+            });
+        }
+
+        function getMapRelativeCoords(event) {
+            const rect = canvasWrapper.getBoundingClientRect();
+            const x = Math.round(((event.clientX - rect.left) / rect.width) * 1000);
+            const y = Math.round(((event.clientY - rect.top) / rect.height) * 1000);
+            return {
+                x: Math.max(0, Math.min(1000, x)),
+                y: Math.max(0, Math.min(1000, y))
+            };
+        }
+
+        function updateHud() {
+            selectedRoomHud.textContent = selectedRoom || "—";
+            if (selectedRoom && currentCoordinates[selectedRoom]) {
+                const node = currentCoordinates[selectedRoom];
+                roomCoordsHud.textContent = `Center: (${node.x}, ${node.y}) | Access: (${node.access ? node.access.x + ',' + node.access.y : '—'})`;
+            } else {
+                roomCoordsHud.textContent = "X: —, Y: —";
+            }
+        }
+
+        // Click canvas to place currently active mode
+        canvasWrapper.addEventListener("click", (e) => {
+            if (!selectedRoom || !currentCoordinates[selectedRoom]) return;
+            const coords = getMapRelativeCoords(e);
+
+            if (activeMode === "center") {
+                currentCoordinates[selectedRoom].x = coords.x;
+                currentCoordinates[selectedRoom].y = coords.y;
+            } else {
+                if (!currentCoordinates[selectedRoom].access) {
+                    currentCoordinates[selectedRoom].access = {};
+                }
+                currentCoordinates[selectedRoom].access.x = coords.x;
+                currentCoordinates[selectedRoom].access.y = coords.y;
+            }
+
+            renderPins();
+            renderSidebarList();
+            updateHud();
+        });
+
+        // Mouse Move & Real-time Point Dragging
+        canvasWrapper.addEventListener("mousemove", (e) => {
+            const coords = getMapRelativeCoords(e);
+            cursorHud.textContent = `X: ${coords.x}, Y: ${coords.y}`;
+
+            if (isDraggingCenter && activeDraggedRoom && currentCoordinates[activeDraggedRoom]) {
+                currentCoordinates[activeDraggedRoom].x = coords.x;
+                currentCoordinates[activeDraggedRoom].y = coords.y;
+                renderPins();
+                updateHud();
+            } else if (isDraggingAccess && activeDraggedRoom && currentCoordinates[activeDraggedRoom]) {
+                if (!currentCoordinates[activeDraggedRoom].access) {
+                    currentCoordinates[activeDraggedRoom].access = {};
+                }
+                currentCoordinates[activeDraggedRoom].access.x = coords.x;
+                currentCoordinates[activeDraggedRoom].access.y = coords.y;
+                renderPins();
+                updateHud();
+            }
+        });
+
+        window.addEventListener("mouseup", () => {
+            if (isDraggingCenter || isDraggingAccess) {
+                isDraggingCenter = false;
+                isDraggingAccess = false;
+                activeDraggedRoom = null;
+                renderSidebarList();
+            }
+        });
+
+        // Floor switching
+        floorTabs.forEach(tab => {
+            tab.addEventListener("click", () => {
+                floorTabs.forEach(t => t.classList.remove("active"));
+                tab.classList.add("active");
+                activeFloor = tab.dataset.floor;
+                floorImage.src = floorImages[activeFloor];
+
+                const firstRoomOnFloor = Object.keys(currentCoordinates).find(loc => currentCoordinates[loc].floor === activeFloor);
+                selectedRoom = firstRoomOnFloor || "";
+
+                renderSidebarList();
+                renderPins();
+                updateHud();
+            });
+        });
+
+        // Mode Switching
+        modeCenterBtn.addEventListener("click", () => {
+            activeMode = "center";
+            modeCenterBtn.classList.add("active");
+            modeAccessBtn.classList.remove("active");
+        });
+
+        modeAccessBtn.addEventListener("click", () => {
+            activeMode = "access";
+            modeAccessBtn.classList.add("active");
+            modeCenterBtn.classList.remove("active");
+        });
+
+        // Save to LocalStorage for live navigation
+        applyToNavBtn.addEventListener("click", () => {
+            localStorage.setItem("customIndoorCoordinates", JSON.stringify(currentCoordinates));
+            showToast("Saved! Live navigation will now use your custom coordinates.");
+        });
+
+        // Copy Code
+        copyCodeBtn.addEventListener("click", () => {
+            const code = "const locationCoordinates = " + JSON.stringify(currentCoordinates, null, 4) + ";";
+            navigator.clipboard.writeText(code).then(() => {
+                showToast("Coordinates code copied to clipboard!");
+            }).catch(() => {
+                prompt("Copy coordinates code:", code);
+            });
+        });
+
+        // Reset Defaults
+        resetBtn.addEventListener("click", () => {
+            if (confirm("Reset all coordinates to factory defaults?")) {
+                currentCoordinates = JSON.parse(JSON.stringify(defaultCoordinates));
+                localStorage.removeItem("customIndoorCoordinates");
+                renderSidebarList();
+                renderPins();
+                updateHud();
+                showToast("Coordinates reset to default.");
+            }
+        });
+
+        // Initial Load
+        renderSidebarList();
+        renderPins();
+        updateHud();
+    </script>
+</body>
+</html>

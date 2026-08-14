@@ -1,0 +1,953 @@
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    background: #f8fbfc;
+    color: #172d42;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+}
+
+
+
+/* =========================================================
+   NAVBAR
+   EXACT SAME STYLE AS HOME / ABOUT / HELP
+========================================================= */
+
+.navbar {
+    min-height: 94px;
+    padding: 0 4.5%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(16px);
+
+    border-bottom: 1px solid rgba(15, 70, 85, 0.08);
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    flex-shrink: 0;
+}
+
+.brand-logo {
+    width: 54px;
+    height: 54px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 4px solid #078896;
+    border-radius: 16px;
+
+    color: #078896;
+    font-size: 24px;
+
+    box-shadow: 0 6px 15px rgba(0, 120, 135, 0.12);
+}
+
+.brand-text h2 {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.brand-text span {
+    display: block;
+
+    color: #078896;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.nav-link {
+    padding: 14px 17px;
+
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: #172d42;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    border-radius: 10px;
+
+    position: relative;
+
+    transition:
+        color 0.3s ease,
+        background 0.3s ease,
+        transform 0.3s ease;
+}
+
+.nav-link i {
+    font-size: 17px;
+}
+
+.nav-link:hover {
+    color: #078896;
+    background: #edf8f9;
+    transform: translateY(-2px);
+}
+
+.nav-link.active {
+    color: #078896;
+}
+
+.nav-link.active::after {
+    content: "";
+
+    position: absolute;
+    left: 15px;
+    right: 15px;
+    bottom: -1px;
+
+    height: 3px;
+
+    background: #078896;
+    border-radius: 10px;
+}
+
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.explore-hero {
+    padding: 80px 20px 65px;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            circle at 15% 30%,
+            rgba(7, 136, 150, 0.09),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 85% 60%,
+            rgba(112, 82, 216, 0.08),
+            transparent 30%
+        );
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 8px 15px;
+
+    border-radius: 30px;
+
+    background: #eaf8f9;
+
+    color: #078896;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 1.6px;
+}
+
+.hero-badge i {
+    font-size: 13px;
+}
+
+.explore-hero h1 {
+    margin-top: 20px;
+
+    font-size: clamp(42px, 6vw, 66px);
+
+    line-height: 1.05;
+
+    letter-spacing: -2.5px;
+}
+
+.explore-hero h1 span {
+    color: #078896;
+}
+
+.explore-hero p {
+    max-width: 680px;
+
+    margin: 20px auto 0;
+
+    color: #71858e;
+
+    font-size: 15px;
+}
+
+
+
+/* =========================================================
+   COMMON SECTION
+========================================================= */
+
+.map-section {
+    padding: 40px 6% 90px;
+}
+
+.section-heading {
+    max-width: 700px;
+
+    margin: 0 auto 40px;
+
+    text-align: center;
+}
+
+.section-heading > span {
+    color: #078896;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    margin-top: 8px;
+
+    font-size: 34px;
+
+    line-height: 1.2;
+
+    letter-spacing: -1px;
+}
+
+.section-heading p {
+    margin-top: 9px;
+
+    color: #788c95;
+
+    font-size: 14px;
+}
+
+
+
+/* =========================================================
+   FLOOR SELECTOR
+========================================================= */
+
+.floor-selector {
+    max-width: 1100px;
+
+    margin: 0 auto 25px;
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 15px;
+}
+
+.floor-button {
+    padding: 18px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+
+    text-align: left;
+
+    background: white;
+
+    border: 1px solid #e3edef;
+
+    border-radius: 17px;
+
+    cursor: pointer;
+
+    color: #172d42;
+
+    box-shadow:
+        0 7px 25px rgba(20, 65, 75, 0.04);
+
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+.floor-button:hover {
+    transform: translateY(-3px);
+
+    border-color: #b9dfe2;
+
+    box-shadow:
+        0 12px 30px rgba(20, 65, 75, 0.08);
+}
+
+.floor-button.active {
+    background: #edf9fa;
+
+    border-color: #078896;
+
+    box-shadow:
+        0 10px 30px rgba(7, 136, 150, 0.10);
+}
+
+.floor-button-icon {
+    width: 45px;
+    height: 45px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 13px;
+
+    background: #e4f8f7;
+
+    color: #078896;
+}
+
+.floor-button-icon.purple {
+    background: #eee9ff;
+    color: #7052d8;
+}
+
+.floor-button-icon.blue {
+    background: #e7f1ff;
+    color: #4d7fd4;
+}
+
+.floor-button strong {
+    display: block;
+
+    font-size: 14px;
+}
+
+.floor-button span {
+    display: block;
+
+    margin-top: 2px;
+
+    color: #80939a;
+
+    font-size: 11px;
+}
+
+.floor-button .arrow {
+    margin-left: auto;
+
+    color: #9aabb1;
+
+    font-size: 11px;
+}
+
+.floor-button.active .arrow {
+    color: #078896;
+}
+
+
+
+/* =========================================================
+   MAP CARD
+========================================================= */
+
+.map-card {
+    max-width: 1200px;
+
+    margin: auto;
+
+    overflow: hidden;
+
+    background: white;
+
+    border: 1px solid #e2ebed;
+
+    border-radius: 24px;
+
+    box-shadow:
+        0 18px 55px rgba(20, 65, 75, 0.08);
+}
+
+.map-header {
+    padding: 21px 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom: 1px solid #edf1f2;
+}
+
+.map-label {
+    color: #078896;
+
+    font-size: 9px;
+    font-weight: 800;
+
+    letter-spacing: 1.8px;
+}
+
+.map-header h2 {
+    margin-top: 2px;
+
+    font-size: 22px;
+
+    letter-spacing: -0.5px;
+}
+
+.map-status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 8px 12px;
+
+    border-radius: 20px;
+
+    background: #f2f8f8;
+
+    color: #6f858d;
+
+    font-size: 11px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #078896;
+
+    box-shadow:
+        0 0 0 4px rgba(7, 136, 150, 0.10);
+}
+
+
+
+/* =========================================================
+   MAP VIEWER
+========================================================= */
+
+.map-viewer {
+    height: 650px;
+
+    overflow: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 35px;
+
+    background:
+        linear-gradient(
+            45deg,
+            #f5f8f9 25%,
+            transparent 25%
+        ),
+        linear-gradient(
+            -45deg,
+            #f5f8f9 25%,
+            transparent 25%
+        ),
+        linear-gradient(
+            45deg,
+            transparent 75%,
+            #f5f8f9 75%
+        ),
+        linear-gradient(
+            -45deg,
+            transparent 75%,
+            #f5f8f9 75%
+        );
+
+    background-size: 30px 30px;
+
+    background-position:
+        0 0,
+        0 15px,
+        15px -15px,
+        -15px 0;
+}
+
+.map-canvas {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 100%;
+    min-height: 100%;
+}
+
+.map-canvas img {
+    display: block;
+
+    max-width: none;
+
+    width: auto;
+    height: auto;
+
+    max-height: 570px;
+
+    transform-origin: center center;
+
+    transition:
+        transform 0.25s ease,
+        opacity 0.18s ease;
+
+    filter:
+        drop-shadow(
+            0 12px 20px rgba(30, 50, 60, 0.12)
+        );
+}
+
+
+
+/* =========================================================
+   MAP CONTROLS
+========================================================= */
+
+.map-controls {
+    min-height: 70px;
+
+    padding: 13px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    border-top: 1px solid #edf1f2;
+
+    background: #ffffff;
+}
+
+.zoom-controls {
+    display: flex;
+    align-items: center;
+
+    overflow: hidden;
+
+    border: 1px solid #dfeaec;
+
+    border-radius: 11px;
+}
+
+.zoom-controls button {
+    width: 40px;
+    height: 37px;
+
+    border: none;
+
+    background: white;
+
+    color: #294755;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+.zoom-controls button:hover {
+    background: #edf8f9;
+
+    color: #078896;
+}
+
+#zoomValue {
+    min-width: 57px;
+
+    text-align: center;
+
+    color: #6e838b;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.reset-button,
+.fullscreen-button {
+    height: 37px;
+
+    padding: 0 15px;
+
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    border: 1px solid #dfeaec;
+
+    border-radius: 11px;
+
+    background: white;
+
+    color: #526a74;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.reset-button:hover,
+.fullscreen-button:hover {
+    background: #edf8f9;
+
+    border-color: #bfe0e3;
+
+    color: #078896;
+}
+
+
+
+/* =========================================================
+   FULLSCREEN
+========================================================= */
+
+.map-viewer:fullscreen {
+    width: 100vw;
+    height: 100vh;
+
+    background: #f3f7f8;
+}
+
+.map-viewer:fullscreen .map-canvas img {
+    max-height: 90vh;
+}
+
+
+
+/* =========================================================
+   IMPORTANT LOCATIONS
+========================================================= */
+
+.locations-section {
+    padding: 90px 7%;
+
+    background: white;
+}
+
+.location-grid {
+    max-width: 1050px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 16px;
+}
+
+.location-card {
+    padding: 21px;
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 15px;
+
+    background: #fbfdfd;
+
+    border: 1px solid #e5edef;
+
+    border-radius: 17px;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.location-card:hover {
+    transform: translateY(-4px);
+
+    border-color: #c7e4e7;
+
+    box-shadow:
+        0 12px 30px rgba(20, 65, 75, 0.07);
+}
+
+.location-icon {
+    width: 45px;
+    height: 45px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 13px;
+
+    background: #e4f8f7;
+
+    color: #078896;
+}
+
+.location-icon.purple {
+    background: #eee9ff;
+    color: #7052d8;
+}
+
+.location-icon.yellow {
+    background: #fff6dc;
+    color: #d89d16;
+}
+
+.location-icon.blue {
+    background: #e7f1ff;
+    color: #4d7fd4;
+}
+
+.location-card h3 {
+    font-size: 15px;
+}
+
+.location-card p {
+    margin-top: 4px;
+
+    color: #7b8e96;
+
+    font-size: 12px;
+
+    line-height: 1.65;
+}
+
+
+
+/* =========================================================
+   BOTTOM INFO
+========================================================= */
+
+.explore-info {
+    max-width: 1100px;
+
+    margin: 75px auto;
+
+    padding: 32px 38px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 20px;
+
+    border-radius: 22px;
+
+    background:
+        linear-gradient(
+            120deg,
+            #172d42,
+            #245467
+        );
+
+    color: white;
+
+    box-shadow:
+        0 18px 45px rgba(23, 45, 66, 0.17);
+}
+
+.info-icon {
+    width: 58px;
+    height: 58px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 16px;
+
+    background: rgba(255, 255, 255, 0.10);
+}
+
+.info-icon i {
+    color: #8ce2e8;
+
+    font-size: 23px;
+}
+
+.explore-info span {
+    color: #8ce2e8;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 1.8px;
+}
+
+.explore-info h2 {
+    margin-top: 3px;
+
+    font-size: 23px;
+}
+
+.explore-info p {
+    margin-top: 4px;
+
+    color: rgba(255, 255, 255, 0.65);
+
+    font-size: 12px;
+}
+
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1050px) {
+
+    .nav-links {
+        gap: 4px;
+    }
+
+    .nav-link {
+        padding: 12px 10px;
+    }
+
+    .nav-link span {
+        display: none;
+    }
+
+    .floor-selector {
+        grid-template-columns: 1fr;
+    }
+
+    .map-viewer {
+        height: 550px;
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    .navbar {
+        min-height: auto;
+
+        padding: 14px 5%;
+
+        flex-wrap: wrap;
+
+        gap: 12px;
+    }
+
+    .nav-links {
+        width: 100%;
+
+        justify-content: center;
+
+        overflow-x: auto;
+    }
+
+    .nav-link {
+        padding: 10px 12px;
+    }
+
+    .nav-link span {
+        display: inline;
+    }
+
+    .explore-hero {
+        padding: 60px 20px 45px;
+    }
+
+    .explore-hero h1 {
+        font-size: 44px;
+    }
+
+    .map-section {
+        padding: 30px 5% 65px;
+    }
+
+    .map-header {
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        gap: 10px;
+    }
+
+    .map-viewer {
+        height: 470px;
+
+        padding: 20px;
+    }
+
+    .map-controls {
+        flex-wrap: wrap;
+    }
+
+    .locations-section {
+        padding: 65px 5%;
+    }
+
+    .location-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .explore-info {
+        margin: 50px 5%;
+
+        flex-direction: column;
+
+        text-align: center;
+
+        padding: 30px 23px;
+    }
+
+}
