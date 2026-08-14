@@ -145,31 +145,30 @@ const baseLocationCoordinates = {
     "CC 07 ITP-F22": { floor: "first", x: 960, y: 970, access: { x: 960, y: 860 } },
 
     // -----------------------------------------------------
-    // SECOND FLOOR
+    // SECOND FLOOR (Third Floor in building)
     // -----------------------------------------------------
     "Ladies Rest Room ITP-S11": { floor: "second", x: 175, y: 240, access: { x: 275, y: 290 } },
     "Lecture Hall ITP-S09": { floor: "second", x: 370, y: 150, access: { x: 275, y: 290 } },
     "Lecture Hall ITP-S10": { floor: "second", x: 690, y: 170, access: { x: 690, y: 290 } },
     "Lecture Hall ITP-S12": { floor: "second", x: 820, y: 170, access: { x: 820, y: 290 } },
-    "Lecture Hall ITP-S13": { floor: "second", x: 950, y: 170, access: { x: 950, y: 290 } },
-    "Lecture Hall ITP-S14": { floor: "second", x: 970, y: 170, access: { x: 970, y: 290 } },
-    "Lecture Hall ITP-S15": { floor: "second", x: 950, y: 130, access: { x: 950, y: 290 } },
+    "Lecture Hall ITP-S13": { floor: "second", x: 910, y: 170, access: { x: 910, y: 290 } },
+    "Lecture Hall ITP-S14": { floor: "second", x: 950, y: 170, access: { x: 950, y: 290 } },
+    "Lecture Hall ITP-S15": { floor: "second", x: 970, y: 170, access: { x: 970, y: 290 } },
+    "Gents Rest Room ITP-S17": { floor: "second", x: 950, y: 130, access: { x: 950, y: 290 } },
 
     "Lecture Hall ITP-S26": { floor: "second", x: 240, y: 365, access: { x: 365, y: 365 } },
     "Faculty Room ITP-S08": { floor: "second", x: 310, y: 740, access: { x: 365, y: 740 } },
     "Faculty Room ITP-S16": { floor: "second", x: 910, y: 390, access: { x: 600, y: 390 } },
-    "Gents Rest Room ITP-S17": { floor: "second", x: 950, y: 130, access: { x: 950, y: 290 } },
-
-    "ITP 221 Class Room (PG)": { floor: "second", x: 910, y: 580, access: { x: 910, y: 860 } },
-    "Faculty Room ITP-S19": { floor: "second", x: 910, y: 690, access: { x: 600, y: 690 } },
     "Faculty Room ITP-S18": { floor: "second", x: 910, y: 580, access: { x: 600, y: 580 } },
+    "Faculty Room ITP-S19": { floor: "second", x: 910, y: 690, access: { x: 600, y: 690 } },
+    "ITP 221 Class Room (PG)": { floor: "second", x: 580, y: 790, access: { x: 580, y: 860 } },
 
-    "CC 16 ITP-S04": { floor: "second", x: 910, y: 970, access: { x: 910, y: 860 } },
-    "Lecture Hall ITP-S05": { floor: "second", x: 600, y: 970, access: { x: 600, y: 860 } },
-    "Faculty Room ITP-S06": { floor: "second", x: 350, y: 970, access: { x: 350, y: 860 } },
     "Faculty Room ITP-S07": { floor: "second", x: 140, y: 970, access: { x: 140, y: 860 } },
-    "Lecture Hall ITP-S03": { floor: "second", x: 750, y: 970, access: { x: 750, y: 860 } },
-    "Lecture Hall ITP-S02": { floor: "second", x: 860, y: 970, access: { x: 860, y: 860 } },
+    "Faculty Room ITP-S06": { floor: "second", x: 350, y: 970, access: { x: 350, y: 860 } },
+    "Lecture Hall ITP-S05": { floor: "second", x: 600, y: 970, access: { x: 600, y: 860 } },
+    "CC 16 ITP-S04": { floor: "second", x: 750, y: 970, access: { x: 750, y: 860 } },
+    "Lecture Hall ITP-S03": { floor: "second", x: 860, y: 970, access: { x: 860, y: 860 } },
+    "Lecture Hall ITP-S02": { floor: "second", x: 910, y: 970, access: { x: 910, y: 860 } },
     "Faculty Room ITP-S01": { floor: "second", x: 960, y: 970, access: { x: 960, y: 860 } }
 };
 
@@ -613,7 +612,16 @@ function createMapNodes() {
 
     Object.keys(baseLocationCoordinates).forEach(location => {
         const node = locationCoordinates[location];
-        if (!node || node.floor !== activeFloor || processedLocations.has(location)) {
+        if (!node || processedLocations.has(location)) {
+            return;
+        }
+
+        const isStairMatch = (
+            (location.includes("Stairs F to S") && (activeFloor === "first" || activeFloor === "second")) ||
+            (location.includes("Stairs G to F") && (activeFloor === "ground" || activeFloor === "first"))
+        );
+
+        if (node.floor !== activeFloor && !isStairMatch) {
             return;
         }
         processedLocations.add(location);
