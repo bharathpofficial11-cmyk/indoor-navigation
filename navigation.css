@@ -361,11 +361,6 @@
 .map-node {
     pointer-events: all;
     cursor: pointer;
-    transition: transform 0.2s ease;
-}
-
-.map-node:hover {
-    transform: scale(1.12);
 }
 
 .map-node rect {
@@ -373,7 +368,18 @@
     stroke: #8da4b4;
     stroke-width: 1.8;
     filter: drop-shadow(0 2px 4px rgba(15, 70, 85, 0.14));
-    transition: fill 0.3s ease, stroke 0.3s ease, stroke-width 0.3s ease;
+    transition: fill 0.15s ease, stroke 0.15s ease, stroke-width 0.15s ease, filter 0.15s ease;
+}
+
+.map-node:hover rect {
+    fill: #078896;
+    stroke: #04525b;
+    stroke-width: 2.2;
+    filter: drop-shadow(0 4px 10px rgba(7, 136, 150, 0.35));
+}
+
+.map-node:hover .map-node-label {
+    fill: #ffffff;
 }
 
 .map-node-label {
@@ -386,6 +392,7 @@
     pointer-events: none;
     text-anchor: middle;
     dominant-baseline: central;
+    transition: fill 0.15s ease;
 }
 
 /* Route intermediate nodes */
