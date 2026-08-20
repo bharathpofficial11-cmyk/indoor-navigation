@@ -75,106 +75,129 @@ const floorMaps = {
 // MAP NODE COORDINATES (0 - 1000 SCALE)
 // Pixel-accurate coordinates centered directly over room names
 // =========================================================
-const baseLocationCoordinates = {
+const defaultCoordinates = {
     // -----------------------------------------------------
     // GROUND FLOOR
     // -----------------------------------------------------
-    // Top Row Classrooms & Restrooms (Access Y = 290 on Corridor C8)
-    "Ladies Rest Room ITP-008": { floor: "ground", x: 175, y: 240, access: { x: 275, y: 290 } },
-    "Lecture Hall ITP-009": { floor: "ground", x: 370, y: 150, access: { x: 275, y: 290 } },
-    "Lecture Hall ITP-010": { floor: "ground", x: 690, y: 170, access: { x: 690, y: 290 } },
-    "Lecture Hall ITP-011": { floor: "ground", x: 820, y: 170, access: { x: 820, y: 290 } },
-    "Lecture Hall ITP-012": { floor: "ground", x: 950, y: 170, access: { x: 950, y: 290 } },
-    "Faculty Room ITP-013": { floor: "ground", x: 970, y: 170, access: { x: 970, y: 290 } },
-    "Gents Rest Room ITP-014": { floor: "ground", x: 950, y: 130, access: { x: 950, y: 290 } },
+    "Ladies Rest Room ITP-008": { floor: "ground", x: 238, y: 312, access: { x: 275, y: 312 } },
+    "Lecture Hall ITP-009": { floor: "ground", x: 370, y: 150, access: { x: 370, y: 230 } },
+    "Lecture Hall ITP-010": { floor: "ground", x: 690, y: 170, access: { x: 690, y: 230 } },
+    "Lecture Hall ITP-011": { floor: "ground", x: 820, y: 170, access: { x: 720, y: 230 } },
+    "Lecture Hall ITP-012": { floor: "ground", x: 950, y: 170, access: { x: 720, y: 230 } },
+    "Faculty Room ITP-013": { floor: "ground", x: 970, y: 170, access: { x: 720, y: 230 } },
+    "Gents Rest Room ITP-014": { floor: "ground", x: 950, y: 130, access: { x: 720, y: 230 } },
 
-    // Middle Row Upper / Staircases
-    "Stairs G to F(2)": { floor: "ground", x: 560, y: 370, access: { x: 365, y: 290 } },
-    "Stairs G to F(3)": { floor: "ground", x: 760, y: 370, access: { x: 600, y: 290 } },
-    "Faculty Room ITP-022": { floor: "ground", x: 820, y: 280, access: { x: 820, y: 290 } },
-    "Lecture Hall ITP-007": { floor: "ground", x: 240, y: 365, access: { x: 365, y: 365 } },
-    "Faculty Room ITP-015": { floor: "ground", x: 910, y: 390, access: { x: 600, y: 390 } },
+    "Stairs G to F(2)": { floor: "ground", x: 235, y: 180, access: { x: 275, y: 230 } },
+    "Stairs G to F(3)": { floor: "ground", x: 760, y: 180, access: { x: 720, y: 230 } },
+    "Faculty Room ITP-022": { floor: "ground", x: 820, y: 280, access: { x: 720, y: 280 } },
+    "Lecture Hall ITP-007": { floor: "ground", x: 240, y: 365, access: { x: 275, y: 365 } },
+    "Faculty Room ITP-015": { floor: "ground", x: 780, y: 320, access: { x: 720, y: 320 } },
 
-    // Middle Row Lower
-    "ITP 018 Training Cell": { floor: "ground", x: 910, y: 580, access: { x: 910, y: 860 } },
-    "Lecture Hall ITP-006": { floor: "ground", x: 310, y: 740, access: { x: 365, y: 740 } },
-    "Faculty Room ITP-019": { floor: "ground", x: 580, y: 790, access: { x: 580, y: 860 } },
-    "Faculty Room ITP-017": { floor: "ground", x: 780, y: 790, access: { x: 780, y: 860 } },
-    "HoD Room(IT) ITP-016": { floor: "ground", x: 910, y: 690, access: { x: 600, y: 690 } },
+    "ITP 018 Training Cell": { floor: "ground", x: 490, y: 150, access: { x: 490, y: 230 } },
+    "Lecture Hall ITP-006": { floor: "ground", x: 280, y: 260, access: { x: 280, y: 230 } },
+    "Faculty Room ITP-019": { floor: "ground", x: 390, y: 350, access: { x: 390, y: 440 } },
+    "Faculty Room ITP-017": { floor: "ground", x: 585, y: 350, access: { x: 585, y: 440 } },
+    "HoD Room(IT) ITP-016": { floor: "ground", x: 700, y: 230, access: { x: 700, y: 230 } },
 
-    // Bottom Row Rooms (Access Y = 860 on Corridor C3)
-    "Stairs G to F(1)": { floor: "ground", x: 910, y: 810, access: { x: 910, y: 860 } },
-    "Faculty Room ITP-005": { floor: "ground", x: 140, y: 970, access: { x: 140, y: 860 } },
-    "Lecture Hall ITP-004": { floor: "ground", x: 350, y: 970, access: { x: 350, y: 860 } },
-    "Mini Conference Hall ITP-003": { floor: "ground", x: 600, y: 970, access: { x: 600, y: 860 } },
-    "Entrance": { floor: "ground", x: 910, y: 930, access: { x: 910, y: 860 } },
-    "Innovation Hub ITP-002": { floor: "ground", x: 750, y: 970, access: { x: 750, y: 860 } },
-    "Lecture Hall ITP-001": { floor: "ground", x: 860, y: 970, access: { x: 860, y: 860 } },
-    "Student Amenity Centre": { floor: "ground", x: 960, y: 970, access: { x: 960, y: 860 } },
+    "Stairs G to F(1)": { floor: "ground", x: 810, y: 550, access: { x: 760, y: 460 } },
+    "Faculty Room ITP-005": { floor: "ground", x: 255, y: 560, access: { x: 255, y: 460 } },
+    "Lecture Hall ITP-004": { floor: "ground", x: 320, y: 560, access: { x: 320, y: 460 } },
+    "Mini Conference Hall ITP-003": { floor: "ground", x: 400, y: 560, access: { x: 400, y: 460 } },
+    "Entrance": { floor: "ground", x: 490, y: 560, access: { x: 490, y: 460 } },
+    "Innovation Hub ITP-002": { floor: "ground", x: 580, y: 560, access: { x: 580, y: 460 } },
+    "Lecture Hall ITP-001": { floor: "ground", x: 650, y: 560, access: { x: 650, y: 460 } },
+    "Student Amenity Centre": { floor: "ground", x: 740, y: 560, access: { x: 740, y: 460 } },
 
     // -----------------------------------------------------
     // FIRST FLOOR
     // -----------------------------------------------------
-    "Ladies Rest Room ITP-F09": { floor: "first", x: 175, y: 240, access: { x: 275, y: 290 } },
-    "CC 05 IPT-F08": { floor: "first", x: 370, y: 150, access: { x: 275, y: 290 } },
-    "CC 04 IPT-F10": { floor: "first", x: 690, y: 170, access: { x: 690, y: 290 } },
-    "CC 03 IPT-F12": { floor: "first", x: 820, y: 170, access: { x: 820, y: 290 } },
-    "CC 02 IPT-F13": { floor: "first", x: 950, y: 170, access: { x: 950, y: 290 } },
-    "CC 01 IPT-F15": { floor: "first", x: 970, y: 170, access: { x: 970, y: 290 } },
-    "Gents Rest Room ITP-F16": { floor: "first", x: 950, y: 130, access: { x: 950, y: 290 } },
+    "Ladies Rest Room ITP-F09": { floor: "first", x: 238, y: 312, access: { x: 275, y: 312 } },
+    "CC 05 IPT-F08": { floor: "first", x: 370, y: 150, access: { x: 370, y: 230 } },
+    "CC 04 IPT-F10": { floor: "first", x: 690, y: 170, access: { x: 690, y: 230 } },
+    "CC 03 IPT-F12": { floor: "first", x: 820, y: 170, access: { x: 720, y: 230 } },
+    "CC 02 IPT-F13": { floor: "first", x: 950, y: 170, access: { x: 720, y: 230 } },
+    "CC 01 IPT-F15": { floor: "first", x: 970, y: 170, access: { x: 720, y: 230 } },
+    "Gents Rest Room ITP-F16": { floor: "first", x: 950, y: 130, access: { x: 720, y: 230 } },
 
-    "Stairs F to S(2)": { floor: "first", x: 560, y: 370, access: { x: 365, y: 290 } },
-    "Stairs F to S(3)": { floor: "first", x: 760, y: 370, access: { x: 600, y: 290 } },
-    "ITP 124 Multimedia Lab": { floor: "first", x: 820, y: 280, access: { x: 820, y: 290 } },
-    "Lab Incharge ITP-F07": { floor: "first", x: 240, y: 365, access: { x: 365, y: 365 } },
-    "Faculty Room ITP-F17": { floor: "first", x: 910, y: 390, access: { x: 600, y: 390 } },
+    "Stairs F to S(2)": { floor: "first", x: 235, y: 180, access: { x: 275, y: 230 } },
+    "Stairs F to S(3)": { floor: "first", x: 760, y: 180, access: { x: 720, y: 230 } },
+    "ITP 124 Multimedia Lab": { floor: "first", x: 820, y: 280, access: { x: 720, y: 280 } },
+    "Lab Incharge ITP-F07": { floor: "first", x: 240, y: 365, access: { x: 275, y: 365 } },
+    "Faculty Room ITP-F17": { floor: "first", x: 780, y: 320, access: { x: 720, y: 320 } },
 
-    "ITP 123 Multimedia Lab": { floor: "first", x: 910, y: 580, access: { x: 910, y: 860 } },
-    "CC 06 IPT-F06": { floor: "first", x: 310, y: 740, access: { x: 365, y: 740 } },
-    "Lab Incharge ITP-F11": { floor: "first", x: 580, y: 790, access: { x: 580, y: 860 } },
-    "Lab Incharge ITP-F14": { floor: "first", x: 780, y: 790, access: { x: 780, y: 860 } },
-    "Lunch Hall ITP-F18": { floor: "first", x: 910, y: 580, access: { x: 600, y: 580 } },
-    "HoD Room(CSE) ITP-F19": { floor: "first", x: 910, y: 690, access: { x: 600, y: 690 } },
+    "ITP 123 Multimedia Lab": { floor: "first", x: 490, y: 150, access: { x: 490, y: 230 } },
+    "CC 06 IPT-F06": { floor: "first", x: 280, y: 260, access: { x: 280, y: 230 } },
+    "Lab Incharge ITP-F11": { floor: "first", x: 390, y: 350, access: { x: 390, y: 440 } },
+    "Lab Incharge ITP-F14": { floor: "first", x: 585, y: 350, access: { x: 585, y: 440 } },
+    "Lunch Hall ITP-F18": { floor: "first", x: 700, y: 230, access: { x: 700, y: 230 } },
+    "HoD Room(CSE) ITP-F19": { floor: "first", x: 700, y: 230, access: { x: 700, y: 230 } },
 
-    "Stairs F to S(1)": { floor: "first", x: 910, y: 810, access: { x: 910, y: 860 } },
-    "Faculty Room ITP-F05": { floor: "first", x: 140, y: 970, access: { x: 140, y: 860 } },
-    "Lecture Hall ITP-F04": { floor: "first", x: 350, y: 970, access: { x: 350, y: 860 } },
-    "Library ITP-F03": { floor: "first", x: 600, y: 970, access: { x: 600, y: 860 } },
-    "CC 08 ITP-F02": { floor: "first", x: 750, y: 970, access: { x: 750, y: 860 } },
-    "Lab Incharge ITP-F01": { floor: "first", x: 860, y: 970, access: { x: 860, y: 860 } },
-    "CC 07 ITP-F22": { floor: "first", x: 960, y: 970, access: { x: 960, y: 860 } },
+    "Stairs F to S(1)": { floor: "first", x: 810, y: 550, access: { x: 760, y: 460 } },
+    "Faculty Room ITP-F05": { floor: "first", x: 255, y: 560, access: { x: 255, y: 460 } },
+    "Lecture Hall ITP-F04": { floor: "first", x: 320, y: 560, access: { x: 320, y: 460 } },
+    "Library ITP-F03": { floor: "first", x: 400, y: 560, access: { x: 400, y: 460 } },
+    "CC 08 ITP-F02": { floor: "first", x: 580, y: 560, access: { x: 580, y: 460 } },
+    "Lab Incharge ITP-F01": { floor: "first", x: 650, y: 560, access: { x: 650, y: 460 } },
+    "CC 07 ITP-F22": { floor: "first", x: 740, y: 560, access: { x: 740, y: 460 } },
 
     // -----------------------------------------------------
     // SECOND FLOOR (Third Floor in building)
     // -----------------------------------------------------
-    "Ladies Rest Room ITP-S11": { floor: "second", x: 175, y: 240, access: { x: 275, y: 290 } },
-    "Lecture Hall ITP-S09": { floor: "second", x: 370, y: 150, access: { x: 275, y: 290 } },
-    "Lecture Hall ITP-S10": { floor: "second", x: 690, y: 170, access: { x: 690, y: 290 } },
-    "Lecture Hall ITP-S12": { floor: "second", x: 820, y: 170, access: { x: 820, y: 290 } },
-    "Lecture Hall ITP-S13": { floor: "second", x: 910, y: 170, access: { x: 910, y: 290 } },
-    "Lecture Hall ITP-S14": { floor: "second", x: 950, y: 170, access: { x: 950, y: 290 } },
-    "Lecture Hall ITP-S15": { floor: "second", x: 970, y: 170, access: { x: 970, y: 290 } },
-    "Faculty Room ITP-S17": { floor: "second", x: 950, y: 130, access: { x: 950, y: 290 } },
-    "Gents Rest Room ITP-S17": { floor: "second", x: 950, y: 130, access: { x: 950, y: 290 } },
+    "Ladies Rest Room ITP-S11": { floor: "second", x: 238, y: 312, access: { x: 275, y: 312 } },
+    "Lecture Hall ITP-S09": { floor: "second", x: 370, y: 150, access: { x: 370, y: 230 } },
+    "Lecture Hall ITP-S10": { floor: "second", x: 690, y: 170, access: { x: 690, y: 230 } },
+    "Lecture Hall ITP-S12": { floor: "second", x: 820, y: 170, access: { x: 720, y: 230 } },
+    "Lecture Hall ITP-S13": { floor: "second", x: 910, y: 170, access: { x: 720, y: 230 } },
+    "Lecture Hall ITP-S14": { floor: "second", x: 950, y: 170, access: { x: 720, y: 230 } },
+    "Lecture Hall ITP-S15": { floor: "second", x: 970, y: 170, access: { x: 720, y: 230 } },
+    "Faculty Room ITP-S17": { floor: "second", x: 950, y: 130, access: { x: 720, y: 230 } },
+    "Gents Rest Room ITP-S17": { floor: "second", x: 950, y: 130, access: { x: 720, y: 230 } },
 
-    "Lecture Hall ITP-S26": { floor: "second", x: 240, y: 365, access: { x: 365, y: 365 } },
-    "Faculty Room ITP-S08": { floor: "second", x: 310, y: 740, access: { x: 365, y: 740 } },
-    "Faculty Room ITP-S16": { floor: "second", x: 910, y: 390, access: { x: 600, y: 390 } },
-    "Faculty Room ITP-S18": { floor: "second", x: 910, y: 580, access: { x: 600, y: 580 } },
-    "Faculty Room ITP-S19": { floor: "second", x: 910, y: 690, access: { x: 600, y: 690 } },
-    "ITP 221 Class Room (PG)": { floor: "second", x: 580, y: 790, access: { x: 580, y: 860 } },
+    "Lecture Hall ITP-S26": { floor: "second", x: 240, y: 365, access: { x: 275, y: 365 } },
+    "Faculty Room ITP-S08": { floor: "second", x: 280, y: 260, access: { x: 280, y: 230 } },
+    "Faculty Room ITP-S16": { floor: "second", x: 780, y: 320, access: { x: 720, y: 320 } },
+    "Faculty Room ITP-S18": { floor: "second", x: 700, y: 230, access: { x: 700, y: 230 } },
+    "Faculty Room ITP-S19": { floor: "second", x: 700, y: 230, access: { x: 700, y: 230 } },
+    "ITP 221 Class Room (PG)": { floor: "second", x: 390, y: 350, access: { x: 390, y: 440 } },
 
-    "Faculty Room ITP-S07": { floor: "second", x: 140, y: 970, access: { x: 140, y: 860 } },
-    "Faculty Room ITP-S06": { floor: "second", x: 350, y: 970, access: { x: 350, y: 860 } },
-    "Lecture Hall ITP-S05": { floor: "second", x: 600, y: 970, access: { x: 600, y: 860 } },
-    "CC 16 ITP-S04": { floor: "second", x: 750, y: 970, access: { x: 750, y: 860 } },
-    "Lecture Hall ITP-S03": { floor: "second", x: 860, y: 970, access: { x: 860, y: 860 } },
-    "Lecture Hall ITP-S02": { floor: "second", x: 910, y: 970, access: { x: 910, y: 860 } },
-    "Faculty Room ITP-S01": { floor: "second", x: 960, y: 970, access: { x: 960, y: 860 } }
+    "Faculty Room ITP-S07": { floor: "second", x: 255, y: 560, access: { x: 255, y: 460 } },
+    "Faculty Room ITP-S06": { floor: "second", x: 320, y: 560, access: { x: 320, y: 460 } },
+    "Lecture Hall ITP-S05": { floor: "second", x: 400, y: 560, access: { x: 400, y: 460 } },
+    "CC 16 ITP-S04": { floor: "second", x: 580, y: 560, access: { x: 580, y: 460 } },
+    "Lecture Hall ITP-S03": { floor: "second", x: 650, y: 560, access: { x: 650, y: 460 } },
+    "Lecture Hall ITP-S02": { floor: "second", x: 740, y: 560, access: { x: 740, y: 460 } },
+    "Faculty Room ITP-S01": { floor: "second", x: 740, y: 560, access: { x: 740, y: 460 } }
 };
 
-// Aliases mapping to exact same coordinate object to prevent duplicate rendering
-const locationCoordinates = new Proxy(JSON.parse(JSON.stringify(baseLocationCoordinates)), {
+const baseLocationCoordinates = JSON.parse(JSON.stringify(defaultCoordinates));
+
+// Dynamic loader for custom coordinates
+function loadCustomCoordinates() {
+    try {
+        const saved = localStorage.getItem("customIndoorCoordinates");
+        if (saved) {
+            const parsed = JSON.parse(saved);
+            Object.keys(parsed).forEach(k => {
+                if (parsed[k] && typeof parsed[k].x === "number" && typeof parsed[k].y === "number") {
+                    baseLocationCoordinates[k] = {
+                        floor: parsed[k].floor || (defaultCoordinates[k] ? defaultCoordinates[k].floor : "ground"),
+                        x: parsed[k].x,
+                        y: parsed[k].y,
+                        access: (parsed[k].access && typeof parsed[k].access.x === "number" && typeof parsed[k].access.y === "number")
+                            ? { x: parsed[k].access.x, y: parsed[k].access.y }
+                            : (defaultCoordinates[k] && defaultCoordinates[k].access ? { ...defaultCoordinates[k].access } : { x: parsed[k].x, y: parsed[k].y })
+                    };
+                }
+            });
+        }
+    } catch (e) {
+        console.warn("Could not load custom coordinates:", e);
+    }
+}
+loadCustomCoordinates();
+
+// Aliases mapping to exact same live coordinate object
+const locationCoordinates = new Proxy(baseLocationCoordinates, {
     get(target, prop) {
         if (typeof prop === "string") {
             if (target[prop]) return target[prop];
@@ -191,30 +214,14 @@ const locationCoordinates = new Proxy(JSON.parse(JSON.stringify(baseLocationCoor
             if (target[norm4]) return target[norm4];
         }
         return target[prop];
+    },
+    set(target, prop, value) {
+        target[prop] = value;
+        return true;
     }
 });
 
-// Load custom coordinates saved via Coordinate Mapper or Calibration Mode
-try {
-    const saved = localStorage.getItem("customIndoorCoordinates");
-    if (saved) {
-        const parsed = JSON.parse(saved);
-        Object.keys(parsed).forEach(k => {
-            if (baseLocationCoordinates[k] && parsed[k] && typeof parsed[k].x === "number" && typeof parsed[k].y === "number") {
-                baseLocationCoordinates[k].x = parsed[k].x;
-                baseLocationCoordinates[k].y = parsed[k].y;
-                if (parsed[k].access && typeof parsed[k].access.x === "number" && typeof parsed[k].access.y === "number") {
-                    baseLocationCoordinates[k].access = { x: parsed[k].access.x, y: parsed[k].access.y };
-                }
-            }
-        });
-    }
-} catch (e) {
-    console.warn("Could not load custom coordinates:", e);
-}
-
-// Initial backup for reset
-const initialCoordinatesBackup = JSON.parse(JSON.stringify(baseLocationCoordinates));
+const initialCoordinatesBackup = JSON.parse(JSON.stringify(defaultCoordinates));
 
 // =========================================================
 // BLUEPRINT ROOM LABELS
@@ -390,131 +397,49 @@ function drawVerandaNetwork() {
 
 // =========================================================
 // CORRIDOR PATHWAY ROUTING ENGINE
-// Connects start/destination strictly along 3.15M/3.05M wide corridors
+// Connects start/destination strictly along hallway corridors
 // =========================================================
 function getCorridorWaypoints(fromNode, toNode) {
-    const p1 = fromNode.access ? { ...fromNode.access } : { x: fromNode.x, y: fromNode.y };
-    const p2 = toNode.access ? { ...toNode.access } : { x: toNode.x, y: toNode.y };
+    const p1 = fromNode.access ? { x: fromNode.access.x, y: fromNode.access.y } : { x: fromNode.x, y: fromNode.y };
+    const p2 = toNode.access ? { x: toNode.access.x, y: toNode.access.y } : { x: toNode.x, y: toNode.y };
 
-    if (Math.abs(p1.x - p2.x) < 5 && Math.abs(p1.y - p2.y) < 5) {
+    if (Math.abs(p1.x - p2.x) < 4 && Math.abs(p1.y - p2.y) < 4) {
         return [p1, p2];
     }
 
-    const cNorthY = 290;
-    const cSouthY = 860;
-    const cWestX = 365;
-    const cEastX = 600;
-
-    const p1North = Math.abs(p1.y - cNorthY) < 55;
-    const p1South = Math.abs(p1.y - cSouthY) < 55;
-    const p1West = Math.abs(p1.x - cWestX) < 55;
-    const p1East = Math.abs(p1.x - cEastX) < 55;
-
-    const p2North = Math.abs(p2.y - cNorthY) < 55;
-    const p2South = Math.abs(p2.y - cSouthY) < 55;
-    const p2West = Math.abs(p2.x - cWestX) < 55;
-    const p2East = Math.abs(p2.x - cEastX) < 55;
-
-    // 1. Both along South corridor (C3)
-    if (p1South && p2South) {
-        return [p1, { x: p2.x, y: cSouthY }, p2];
+    // 1. Both access points on the same horizontal corridor (e.g. South Corridor C3 or North Corridor C8)
+    if (Math.abs(p1.y - p2.y) <= 45) {
+        const midY = (p1.y + p2.y) / 2;
+        return [p1, { x: p1.x, y: midY }, { x: p2.x, y: midY }, p2];
     }
 
-    // 2. Both along North corridor (C8)
-    if (p1North && p2North) {
-        return [p1, { x: p2.x, y: cNorthY }, p2];
+    // 2. Both access points on the same vertical corridor (e.g. West C10 or East C7)
+    if (Math.abs(p1.x - p2.x) <= 45) {
+        const midX = (p1.x + p2.x) / 2;
+        return [p1, { x: midX, y: p1.y }, { x: midX, y: p2.y }, p2];
     }
 
-    // 3. Both along West corridor (C10)
-    if (p1West && p2West) {
-        return [p1, { x: cWestX, y: p2.y }, p2];
-    }
+    // 3. Different corridors: pick the nearest vertical connector (West, Center, or East)
+    const westX = 275;
+    const centerX = 490;
+    const eastX = 720;
 
-    // 4. Both along East corridor (C7)
-    if (p1East && p2East) {
-        return [p1, { x: cEastX, y: p2.y }, p2];
-    }
-
-    // 5. Between South (C3) and West (C10) via Lobby C2 (exact reference path)
-    if ((p1South && p2West) || (p1West && p2South)) {
-        if (p1South) {
-            return [p1, { x: 275, y: cSouthY }, { x: 275, y: 750 }, { x: cWestX, y: 750 }, p2];
-        } else {
-            return [p1, { x: cWestX, y: 750 }, { x: 275, y: 750 }, { x: 275, y: cSouthY }, p2];
-        }
-    }
-
-    // 6. Between North (C8) and West (C10) (exact reference path)
-    if ((p1North && p2West) || (p1West && p2North)) {
-        if (p1West) {
-            return [p1, { x: cWestX, y: 305 }, { x: 275, y: cNorthY }, p2];
-        } else {
-            return [p1, { x: 275, y: cNorthY }, { x: cWestX, y: 305 }, p2];
-        }
-    }
-
-    // 7. Corner Turns (East)
-    if ((p1South && p2East) || (p1East && p2South)) {
-        return [p1, { x: cEastX, y: cSouthY }, p2];
-    }
-    if ((p1North && p2East) || (p1East && p2North)) {
-        return [p1, { x: cEastX, y: cNorthY }, p2];
-    }
-
-    // 8. Between North (C8) and South (C3) Corridors
-    if ((p1South && p2North) || (p1North && p2South)) {
-        const useEast = (p2.x > 500);
-
-        if (useEast) {
-            if (p1South) {
-                return [
-                    p1,
-                    { x: cEastX, y: cSouthY },
-                    { x: cEastX, y: cNorthY },
-                    { x: p2.x, y: cNorthY },
-                    p2
-                ];
-            } else {
-                return [
-                    p1,
-                    { x: cEastX, y: cNorthY },
-                    { x: cEastX, y: cSouthY },
-                    { x: p2.x, y: cSouthY },
-                    p2
-                ];
-            }
-        } else {
-            // Via West corridor C10 & Lobby C2 (exact reference path!)
-            if (p1South) {
-                return [
-                    p1,
-                    { x: 275, y: cSouthY },
-                    { x: 275, y: 750 },
-                    { x: cWestX, y: 750 },
-                    { x: cWestX, y: 305 },
-                    { x: 275, y: cNorthY },
-                    p2
-                ];
-            } else {
-                return [
-                    p1,
-                    { x: 275, y: cNorthY },
-                    { x: cWestX, y: 305 },
-                    { x: cWestX, y: 750 },
-                    { x: 275, y: 750 },
-                    { x: 275, y: cSouthY },
-                    p2
-                ];
-            }
-        }
-    }
-
-    // 9. General fallback: orthogonal projection into corridor
-    if (p1.y > 500 || p2.y > 500) {
-        return [p1, { x: p1.x, y: cSouthY }, { x: p2.x, y: cSouthY }, p2];
+    let connectorX = centerX;
+    const avgX = (p1.x + p2.x) / 2;
+    if (avgX < 380) {
+        connectorX = westX;
+    } else if (avgX > 600) {
+        connectorX = eastX;
     } else {
-        return [p1, { x: p1.x, y: cNorthY }, { x: p2.x, y: cNorthY }, p2];
+        connectorX = centerX;
     }
+
+    return [
+        p1,
+        { x: connectorX, y: p1.y },
+        { x: connectorX, y: p2.y },
+        p2
+    ];
 }
 
 // =========================================================
@@ -534,23 +459,34 @@ function drawFloorRoute(floorPathNodes) {
 
     const allWaypoints = [];
 
-    // Start in room center
+    // 1. Start inside first room center
     allWaypoints.push({ x: firstNode.x, y: firstNode.y });
 
-    // Connect strictly along 3.05M hallway corridor centerline
+    // 2. If firstNode has access point, step out through doorway into corridor
+    if (firstNode.access) {
+        allWaypoints.push({ x: firstNode.access.x, y: firstNode.access.y });
+    }
+
+    // 3. Corridor waypoints
     const corridorWaypoints = getCorridorWaypoints(firstNode, lastNode);
     corridorWaypoints.forEach(pt => allWaypoints.push(pt));
 
-    // End in destination room center
+    // 4. If lastNode has access point, step in through doorway
+    if (lastNode.access) {
+        allWaypoints.push({ x: lastNode.access.x, y: lastNode.access.y });
+    }
+
+    // 5. End inside destination room center
     allWaypoints.push({ x: lastNode.x, y: lastNode.y });
 
+    // Clean duplicate consecutive points
     const cleanedWaypoints = [];
     for (let i = 0; i < allWaypoints.length; i++) {
         const pt = allWaypoints[i];
         if (
             cleanedWaypoints.length === 0 ||
-            Math.abs(cleanedWaypoints[cleanedWaypoints.length - 1].x - pt.x) > 3 ||
-            Math.abs(cleanedWaypoints[cleanedWaypoints.length - 1].y - pt.y) > 3
+            Math.abs(cleanedWaypoints[cleanedWaypoints.length - 1].x - pt.x) > 2 ||
+            Math.abs(cleanedWaypoints[cleanedWaypoints.length - 1].y - pt.y) > 2
         ) {
             cleanedWaypoints.push(pt);
         }
@@ -559,23 +495,6 @@ function drawFloorRoute(floorPathNodes) {
     if (cleanedWaypoints.length < 2) {
         return;
     }
-
-    // Connect only start and destination coordinates to their corridor doorway
-    const firstPt = floorPathNodes[0];
-    const lastPt = floorPathNodes[floorPathNodes.length - 1];
-
-    [firstPt, lastPt].forEach(node => {
-        if (node && node.access && (Math.abs(node.x - node.access.x) > 10 || Math.abs(node.y - node.access.y) > 10)) {
-            const spoke = svgElement("line", {
-                x1: node.x,
-                y1: node.y,
-                x2: node.access.x,
-                y2: node.access.y,
-                class: "route-connector-spoke"
-            });
-            routeLayer.appendChild(spoke);
-        }
-    });
 
     let pathData = `M ${cleanedWaypoints[0].x} ${cleanedWaypoints[0].y}`;
     for (let i = 1; i < cleanedWaypoints.length; i++) {
@@ -1265,6 +1184,12 @@ async function requestNavigation() {
     showDirections(instructions);
 
     drawRoute(activePath);
+    if (typeof updateFavoriteButtonState === "function") {
+        updateFavoriteButtonState(start, destination);
+    }
+    if (typeof recordRecentNavTrip === "function") {
+        recordRecentNavTrip(start, destination);
+    }
 }
 
 // =========================================================
@@ -1394,6 +1319,10 @@ if (mapCanvas) {
             locationCoordinates[selectedCalRoom].access.y = coords.y;
         }
 
+        try {
+            localStorage.setItem("customIndoorCoordinates", JSON.stringify(baseLocationCoordinates));
+        } catch (err) {}
+
         updateCalSelectionInfo();
         renderMap();
     });
@@ -1404,7 +1333,7 @@ if (mapCanvas) {
             isDraggingAccessPoint = false;
             draggedLocation = null;
             try {
-                localStorage.setItem("customIndoorCoordinates", JSON.stringify(locationCoordinates));
+                localStorage.setItem("customIndoorCoordinates", JSON.stringify(baseLocationCoordinates));
             } catch (e) {}
         }
     });
@@ -1413,7 +1342,7 @@ if (mapCanvas) {
 // Copy Code Button
 if (calCopyBtn) {
     calCopyBtn.addEventListener("click", () => {
-        const code = JSON.stringify(locationCoordinates, null, 4);
+        const code = JSON.stringify(baseLocationCoordinates, null, 4);
         navigator.clipboard.writeText(code).then(() => {
             const prevText = calCopyBtn.innerHTML;
             calCopyBtn.innerHTML = '<i class="fa-solid fa-check"></i> Copied to Clipboard!';
@@ -1431,8 +1360,9 @@ if (calCopyBtn) {
 if (calResetBtn) {
     calResetBtn.addEventListener("click", () => {
         if (confirm("Reset all coordinates back to initial defaults?")) {
-            Object.keys(locationCoordinates).forEach(k => delete locationCoordinates[k]);
-            Object.assign(locationCoordinates, JSON.parse(JSON.stringify(initialCoordinatesBackup)));
+            localStorage.removeItem("customIndoorCoordinates");
+            Object.keys(baseLocationCoordinates).forEach(k => delete baseLocationCoordinates[k]);
+            Object.assign(baseLocationCoordinates, JSON.parse(JSON.stringify(initialCoordinatesBackup)));
             updateCalSelectionInfo();
             renderMap();
             if (routeStatus) routeStatus.textContent = "Coordinates reset to defaults.";
@@ -1470,3 +1400,110 @@ if (navigationMap) {
 changeFloor("ground", false);
 checkBackendConnection();
 setInterval(checkBackendConnection, 4000);
+
+// =========================================================
+// FAVORITES & RECENT TRIP PERSISTENCE
+// =========================================================
+function updateFavoriteButtonState(start, destination) {
+    const favBtn = document.getElementById("saveCurrentRouteFavBtn");
+    if (!favBtn) return;
+    if (!start || !destination || start === destination) {
+        favBtn.style.display = "none";
+        return;
+    }
+    favBtn.style.display = "inline-flex";
+    try {
+        const stored = JSON.parse(localStorage.getItem("indoorNavFavoriteRoutes_v1") || "[]");
+        const exists = stored.some(r => r.start === start && r.destination === destination);
+        if (exists) {
+            favBtn.innerHTML = '<i class="fa-solid fa-star"></i> <span>Saved to Favorites</span>';
+            favBtn.style.background = '#fef3c7';
+            favBtn.style.color = '#d97706';
+            favBtn.style.borderColor = '#f59e0b';
+        } else {
+            favBtn.innerHTML = '<i class="fa-regular fa-star"></i> <span>Favorite Route</span>';
+            favBtn.style.background = '#ffffff';
+            favBtn.style.color = '#5c798f';
+            favBtn.style.borderColor = '#e2edf2';
+        }
+    } catch(e){}
+}
+
+function recordRecentNavTrip(start, destination) {
+    if (!start || !destination || start === destination) return;
+    try {
+        let history = JSON.parse(localStorage.getItem("indoorNavRecentHistory_v1") || "[]");
+        history = history.filter(h => !(h.start === start && h.destination === destination));
+        history.unshift({ start, destination, timestamp: Date.now() });
+        if (history.length > 15) history.pop();
+        localStorage.setItem("indoorNavRecentHistory_v1", JSON.stringify(history));
+    } catch(e){}
+}
+
+function showNavToast(msg) {
+    const toast = document.getElementById("navToast");
+    const toastMsg = document.getElementById("navToastMsg");
+    if (!toast || !toastMsg) return;
+    toastMsg.textContent = msg;
+    toast.style.transform = "translateY(0)";
+    toast.style.opacity = "1";
+    setTimeout(() => {
+        toast.style.transform = "translateY(100px)";
+        toast.style.opacity = "0";
+    }, 2800);
+}
+
+const saveFavBtn = document.getElementById("saveCurrentRouteFavBtn");
+if (saveFavBtn) {
+    saveFavBtn.addEventListener("click", () => {
+        const start = startLocation ? startLocation.value : "";
+        const destination = destinationLocation ? destinationLocation.value : "";
+        if (!start || !destination || start === destination) return;
+        try {
+            let stored = JSON.parse(localStorage.getItem("indoorNavFavoriteRoutes_v1") || "[]");
+            const existingIdx = stored.findIndex(r => r.start === start && r.destination === destination);
+            if (existingIdx >= 0) {
+                stored.splice(existingIdx, 1);
+                localStorage.setItem("indoorNavFavoriteRoutes_v1", JSON.stringify(stored));
+                updateFavoriteButtonState(start, destination);
+                showNavToast("Removed route from Favorites.");
+            } else {
+                stored.unshift({
+                    id: "fav_route_" + Date.now(),
+                    name: `${start} ➜ ${destination}`,
+                    start: start,
+                    destination: destination,
+                    dateAdded: Date.now()
+                });
+                localStorage.setItem("indoorNavFavoriteRoutes_v1", JSON.stringify(stored));
+                updateFavoriteButtonState(start, destination);
+                showNavToast("Route saved to Favorites! ⭐");
+            }
+        } catch(e){}
+    });
+}
+
+// URL Query Parameter Auto-Navigator
+function handleUrlQueryParams() {
+    try {
+        const params = new URLSearchParams(window.location.search);
+        const startParam = params.get("start");
+        const destParam = params.get("destination") || params.get("dest");
+        if (destParam) {
+            if (startLocation && startParam) {
+                startLocation.value = startParam;
+            } else if (startLocation) {
+                startLocation.value = "Entrance";
+            }
+            if (destinationLocation) {
+                destinationLocation.value = destParam;
+            }
+            setTimeout(() => {
+                requestNavigation();
+            }, 300);
+        }
+    } catch (e) {
+        console.error("URL Params Parse Error:", e);
+    }
+}
+handleUrlQueryParams();

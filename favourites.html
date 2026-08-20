@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saved Favorites & Quick Routes | IndoorNav</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Custom Favorites Stylesheet -->
+    <link rel="stylesheet" href="favorites.css">
+</head>
+<body>
+
+    <!-- =========================================================
+         TOP NAVIGATION BAR
+    ========================================================== -->
+    <header class="navbar">
+        <a href="home.html" class="brand">
+            <div class="brand-logo">
+                <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <div class="brand-text">
+                <h2>IndoorNavigation</h2>
+                <span>KONGU ENGINEERING COLLEGE</span>
+            </div>
+        </a>
+
+        <nav class="nav-links">
+            <a href="home.html" class="nav-link">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </a>
+
+            <a href="navigation.html" class="nav-link">
+                <i class="fa-solid fa-location-arrow"></i>
+                <span>Navigation</span>
+            </a>
+
+            <a href="explore.html" class="nav-link">
+                <i class="fa-regular fa-map"></i>
+                <span>Explore Maps</span>
+            </a>
+
+            <a href="favorites.html" class="nav-link active">
+                <i class="fa-solid fa-star"></i>
+                <span>Favourites</span>
+            </a>
+
+            <a href="about.html" class="nav-link">
+                <i class="fa-solid fa-circle-info"></i>
+                <span>About</span>
+            </a>
+
+            <a href="help.html" class="nav-link">
+                <i class="fa-regular fa-circle-question"></i>
+                <span>Help</span>
+            </a>
+        </nav>
+    </header>
+
+    <!-- =========================================================
+         HERO SECTION
+    ========================================================== -->
+    <section class="fav-hero">
+        <div class="fav-hero-container">
+            <div class="fav-hero-left">
+                <div class="fav-badge">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>Personalized Campus Hub</span>
+                    <span class="badge-dot">•</span>
+                    <span>1-Click Fast Navigation</span>
+                </div>
+
+                <h1 class="fav-hero-title">
+                    Your Saved Places &
+                    <span class="gradient-text">Favorite Routes</span>
+                </h1>
+
+                <p class="fav-hero-desc">
+                    Instantly navigate to your most frequented lecture halls, computer labs, faculty offices, and custom routes inside KEC IT Park without searching every time.
+                </p>
+
+                <div class="fav-hero-actions">
+                    <button type="button" class="btn-primary" id="openAddPlaceModalBtn">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Add Favorite Place</span>
+                    </button>
+
+                    <button type="button" class="btn-secondary" id="openAddRouteModalBtn">
+                        <i class="fa-solid fa-route"></i>
+                        <span>Save Custom Route</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Stats Cards Grid -->
+            <div class="fav-stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon-wrap stat-icon-gold">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="statTotalPlaces">0</h3>
+                        <p>Saved Places</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon-wrap stat-icon-cyan">
+                        <i class="fa-solid fa-diamond-turn-right"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="statTotalRoutes">0</h3>
+                        <p>Saved Routes</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon-wrap stat-icon-purple">
+                        <i class="fa-solid fa-building-user"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>3 Floors</h3>
+                        <p>KEC IT Park</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon-wrap stat-icon-emerald">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Instant</h3>
+                        <p>Auto-Routing</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         MAIN CONTENT CONTAINER
+    ========================================================== -->
+    <main class="fav-main-container">
+
+        <!-- Search, Filter & Controls Bar -->
+        <section class="fav-controls-bar">
+            <!-- Search Box -->
+            <div class="fav-search-wrap">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="favSearchInput" placeholder="Search saved places, room numbers, nicknames, or tags..." autocomplete="off">
+                <button type="button" id="favSearchClear" class="search-clear-btn" title="Clear search" style="display: none;">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Sort & View Layout Controls -->
+            <div class="fav-action-controls">
+                <div class="select-wrapper">
+                    <i class="fa-solid fa-arrow-down-short-wide select-icon"></i>
+                    <select id="favSortSelect" title="Sort favorites">
+                        <option value="recent">Sort: Recently Added</option>
+                        <option value="name-asc">Sort: Name (A to Z)</option>
+                        <option value="floor-asc">Sort: Floor (Ground to 2nd)</option>
+                        <option value="category">Sort: By Category</option>
+                    </select>
+                </div>
+
+                <div class="view-toggle-group">
+                    <button type="button" class="view-toggle-btn active" id="viewGridBtn" title="Grid View">
+                        <i class="fa-solid fa-border-all"></i>
+                    </button>
+                    <button type="button" class="view-toggle-btn" id="viewListBtn" title="List View">
+                        <i class="fa-solid fa-list-ul"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category Filter Pills -->
+        <section class="fav-filter-pills" id="categoryFilterPills">
+            <button type="button" class="filter-pill active" data-filter="all">
+                <i class="fa-solid fa-star"></i>
+                <span>All Favorites</span>
+                <span class="pill-badge" id="countAll">0</span>
+            </button>
+
+            <button type="button" class="filter-pill" data-filter="routes">
+                <i class="fa-solid fa-route"></i>
+                <span>Saved Routes</span>
+                <span class="pill-badge" id="countRoutes">0</span>
+            </button>
+
+            <button type="button" class="filter-pill" data-filter="lab">
+                <i class="fa-solid fa-flask"></i>
+                <span>Labs & Centers</span>
+                <span class="pill-badge" id="countLabs">0</span>
+            </button>
+
+            <button type="button" class="filter-pill" data-filter="classroom">
+                <i class="fa-solid fa-chalkboard-user"></i>
+                <span>Lecture Halls</span>
+                <span class="pill-badge" id="countClassrooms">0</span>
+            </button>
+
+            <button type="button" class="filter-pill" data-filter="faculty">
+                <i class="fa-solid fa-user-tie"></i>
+                <span>Faculty & HODs</span>
+                <span class="pill-badge" id="countFaculty">0</span>
+            </button>
+
+            <button type="button" class="filter-pill" data-filter="amenity">
+                <i class="fa-solid fa-mug-hot"></i>
+                <span>Amenities & Library</span>
+                <span class="pill-badge" id="countAmenities">0</span>
+            </button>
+
+            <button type="button" class="filter-pill" data-filter="ground">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>Ground Floor</span>
+                <span class="pill-badge" id="countGround">0</span>
+            </button>
+
+            <button type="button" class="filter-pill" data-filter="first">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>1st Floor</span>
+                <span class="pill-badge" id="countFirst">0</span>
+            </button>
+
+            <button type="button" class="filter-pill" data-filter="second">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>2nd Floor</span>
+                <span class="pill-badge" id="countSecond">0</span>
+            </button>
+        </section>
+
+        <!-- =====================================================
+             FAVORITE QUICK ROUTES SECTION
+        ====================================================== -->
+        <section class="fav-section" id="favRoutesSection">
+            <div class="fav-section-header">
+                <div class="section-title-wrap">
+                    <div class="section-icon-pill icon-routes">
+                        <i class="fa-solid fa-diamond-turn-right"></i>
+                    </div>
+                    <div>
+                        <h2>Saved Quick Routes</h2>
+                        <p>Pre-configured departure & destination pairings with 1-click launch</p>
+                    </div>
+                </div>
+
+                <button type="button" class="btn-outline-small" id="addNewRouteQuickBtn">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>Add Route</span>
+                </button>
+            </div>
+
+            <div class="routes-cards-grid" id="routesGridContainer">
+                <!-- Dynamically injected route cards -->
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SAVED PLACES SECTION (Categorized / Grid)
+        ====================================================== -->
+        <section class="fav-section" id="favPlacesSection">
+            <div class="fav-section-header">
+                <div class="section-title-wrap">
+                    <div class="section-icon-pill icon-places">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <div>
+                        <h2>Saved Places & Rooms</h2>
+                        <p>Your pinned classrooms, computer centers, and faculty cabins</p>
+                    </div>
+                </div>
+
+                <div class="section-right-tools">
+                    <button type="button" class="btn-outline-small" id="addNewPlaceQuickBtn">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Add Place</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="places-cards-grid" id="placesGridContainer">
+                <!-- Dynamically injected places cards -->
+            </div>
+
+            <!-- Empty State Placeholder (when no items match) -->
+            <div class="fav-empty-state" id="favEmptyState" style="display: none;">
+                <div class="empty-state-icon">
+                    <i class="fa-regular fa-star"></i>
+                </div>
+                <h3>No Favorites Found</h3>
+                <p>You haven't saved any locations matching your search or filter criteria yet.</p>
+                <button type="button" class="btn-primary" id="emptyStateResetBtn">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    <span>Reset Filters & Show All</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             RECENTLY NAVIGATED HISTORY SECTION
+        ====================================================== -->
+        <section class="fav-section recent-history-section" id="recentHistorySection">
+            <div class="fav-section-header">
+                <div class="section-title-wrap">
+                    <div class="section-icon-pill icon-history">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                    </div>
+                    <div>
+                        <h2>Recent Navigation Trips</h2>
+                        <p>Quickly re-run or bookmark your recently completed routes</p>
+                    </div>
+                </div>
+
+                <button type="button" class="btn-text-danger" id="clearHistoryBtn">
+                    <i class="fa-regular fa-trash-can"></i>
+                    <span>Clear History</span>
+                </button>
+            </div>
+
+            <div class="history-list-wrap" id="historyListContainer">
+                <!-- Dynamically injected history items -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         MODAL: ADD / EDIT FAVORITE PLACE OR ROUTE
+    ========================================================== -->
+    <div class="modal-overlay" id="favModalOverlay" aria-hidden="true">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <div class="modal-header">
+                <div class="modal-header-left">
+                    <div class="modal-icon-badge" id="modalIconBadge">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <div>
+                        <h3 id="modalTitle">Add to Favorites</h3>
+                        <p id="modalSubtitle">Save a place or route for rapid navigation</p>
+                    </div>
+                </div>
+                <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Close modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Modal Type Tabs -->
+            <div class="modal-type-tabs">
+                <button type="button" class="modal-tab-btn active" id="tabPlaceBtn" data-tab="place">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Save Place</span>
+                </button>
+                <button type="button" class="modal-tab-btn" id="tabRouteBtn" data-tab="route">
+                    <i class="fa-solid fa-route"></i>
+                    <span>Save Route Pair</span>
+                </button>
+            </div>
+
+            <!-- Form: Add Place -->
+            <form id="addPlaceForm" class="modal-form-content">
+                <div class="form-group">
+                    <label for="placeFloorSelect">
+                        <i class="fa-solid fa-layer-group"></i>
+                        Floor Level
+                    </label>
+                    <select id="placeFloorSelect" class="form-control" required>
+                        <option value="ground">Ground Floor</option>
+                        <option value="first">First Floor</option>
+                        <option value="second">Second Floor</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="placeRoomSelect">
+                        <i class="fa-solid fa-door-open"></i>
+                        Select Location / Room
+                    </label>
+                    <select id="placeRoomSelect" class="form-control" required>
+                        <!-- Dynamically populated based on floor selection -->
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="placeNicknameInput">
+                        <i class="fa-solid fa-tag"></i>
+                        Custom Label / Nickname (Optional)
+                    </label>
+                    <input type="text" id="placeNicknameInput" class="form-control" placeholder="e.g. My Semester 4 Classroom, Project Lab, CSE HOD..." maxlength="40">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group flex-1">
+                        <label for="placeCategorySelect">
+                            <i class="fa-solid fa-icons"></i>
+                            Category
+                        </label>
+                        <select id="placeCategorySelect" class="form-control">
+                            <option value="classroom">🎓 Lecture Hall</option>
+                            <option value="lab">🔬 Computer Lab / Center</option>
+                            <option value="faculty">👨‍🏫 Faculty / HOD Office</option>
+                            <option value="amenity">☕ Amenity / Library</option>
+                            <option value="general">📍 General Destination</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group flex-1">
+                        <label for="placeColorSelect">
+                            <i class="fa-solid fa-palette"></i>
+                            Color Accent
+                        </label>
+                        <select id="placeColorSelect" class="form-control">
+                            <option value="cyan">Cyan / Teal</option>
+                            <option value="gold">Gold / Amber</option>
+                            <option value="indigo">Indigo / Violet</option>
+                            <option value="emerald">Emerald Green</option>
+                            <option value="rose">Rose Red</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" id="modalCancelBtn">Cancel</button>
+                    <button type="submit" class="btn-primary" id="savePlaceSubmitBtn">
+                        <i class="fa-solid fa-check"></i>
+                        <span>Save Place</span>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Form: Add Route Pair -->
+            <form id="addRouteForm" class="modal-form-content" style="display: none;">
+                <div class="form-group">
+                    <label for="routeStartSelect">
+                        <i class="fa-solid fa-circle-dot text-emerald"></i>
+                        Start Location (Origin)
+                    </label>
+                    <select id="routeStartSelect" class="form-control" required>
+                        <!-- Populated by JS -->
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="routeDestSelect">
+                        <i class="fa-solid fa-flag-checkered text-rose"></i>
+                        Destination Location
+                    </label>
+                    <select id="routeDestSelect" class="form-control" required>
+                        <!-- Populated by JS -->
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="routeNameInput">
+                        <i class="fa-solid fa-pen-nib"></i>
+                        Route Nickname / Title (Optional)
+                    </label>
+                    <input type="text" id="routeNameInput" class="form-control" placeholder="e.g. Daily Commute to Lab, Morning Lecture Route..." maxlength="45">
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" id="modalRouteCancelBtn">Cancel</button>
+                    <button type="submit" class="btn-primary" id="saveRouteSubmitBtn">
+                        <i class="fa-solid fa-check"></i>
+                        <span>Save Route</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         TOAST NOTIFICATION COMPONENT
+    ========================================================== -->
+    <div id="favToast" class="fav-toast">
+        <i class="fa-solid fa-circle-check fav-toast-icon" id="favToastIcon"></i>
+        <div class="fav-toast-body">
+            <strong id="favToastTitle">Saved to Favorites</strong>
+            <span id="favToastMsg">Location saved successfully!</span>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="brand-logo">
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div class="brand-text">
+                    <h2>IndoorNavigation</h2>
+                    <span>KONGU ENGINEERING COLLEGE • IT PARK</span>
+                </div>
+            </div>
+            <p class="footer-copy">© 2026 Kongu Engineering College Indoor Navigation System. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Favorites Script -->
+    <script src="favorites.js"></script>
+</body>
+</html>

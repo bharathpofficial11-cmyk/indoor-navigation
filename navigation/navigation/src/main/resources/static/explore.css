@@ -14,9 +14,30 @@ html {
 
 body {
     font-family: "Inter", "Segoe UI", Arial, sans-serif;
-    background: #f8fbfc;
+    background-color: #f6fafc;
     color: #172d42;
     line-height: 1.6;
+    position: relative;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Background IT Park building image with increased visibility */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image: url("explore_bg.jpg");
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    opacity: 0.30;
+    pointer-events: none;
+    z-index: -1;
+    filter: saturate(1.15) contrast(1.05);
 }
 
 a {
@@ -158,20 +179,20 @@ button {
 ========================================================= */
 
 .explore-hero {
-    padding: 80px 20px 65px;
-
+    position: relative;
+    padding: 85px 20px 70px;
     text-align: center;
-
+    overflow: hidden;
     background:
         radial-gradient(
             circle at 15% 30%,
-            rgba(7, 136, 150, 0.09),
-            transparent 30%
+            rgba(7, 136, 150, 0.12),
+            transparent 45%
         ),
         radial-gradient(
             circle at 85% 60%,
-            rgba(112, 82, 216, 0.08),
-            transparent 30%
+            rgba(112, 82, 216, 0.10),
+            transparent 45%
         );
 }
 
@@ -217,9 +238,11 @@ button {
 
     margin: 20px auto 0;
 
-    color: #71858e;
+    color: #000000;
 
-    font-size: 15px;
+    font-weight: 600;
+
+    font-size: 15.5px;
 }
 
 
@@ -262,9 +285,11 @@ button {
 .section-heading p {
     margin-top: 9px;
 
-    color: #788c95;
+    color: #000000;
 
-    font-size: 14px;
+    font-weight: 600;
+
+    font-size: 15px;
 }
 
 
